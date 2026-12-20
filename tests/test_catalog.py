@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from scripts import catalog
 
@@ -196,13 +197,25 @@ class CatalogTests(unittest.TestCase):
             self.assertIn('src="../../../assets/products/test.png" width="20" height="20" alt=""', link)
             self.assertIn(f"[{tool[lang]['name']}]({tool['url']})", link)
 
-    def test_homepage_has_no_brand_banner_or_category_icons(self):
+    def test_homepage_uses_the_product_collage_without_a_promotional_banner(self):
         root = catalog.ROOT
         for home in ("README.md", "README.en.md"):
             copy = (root / home).read_text()
             self.assertNotIn("assets/banners/", copy)
             self.assertNotIn("assets/icons/", copy)
             self.assertIn("assets/products/", copy)
+            self.assertIn("assets/overview/product-map.svg", copy)
+        cover = ElementTree.parse(root / "assets/overview/product-map.svg")
+        images = cover.findall(".//{http://www.w3.org/2000/svg}image")
+        self.assertEqual(len(images), 11)
+        self.assertTrue(all(img.get("{http://www.w3.org/1999/xlink}href", "").startswith("data:image/png;base64,") for img in images))
+
+    def test_threadkeep_link_is_inside_english_project_case_studies(self):
+        path = catalog.ROOT / "docs/en/playbooks.md"
+        intro, case = path.read_text().split('\n<a name="project-case-studies"></a>\n', 1)
+        self.assertNotIn("threadkp.com", intro)
+        self.assertEqual(case.count("[Threadkeep](https://threadkp.com/)"), 1)
+        self.assertNotIn("threadkp.com", (catalog.ROOT / "docs/zh/playbooks.md").read_text())
 
     def test_repository_check(self):
         run = subprocess.run(["python3", str(catalog.ROOT/"scripts/catalog.py"),"--check"],capture_output=True,text=True)

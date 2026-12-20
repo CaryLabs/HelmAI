@@ -6,6 +6,8 @@ A directory for indie developers and small teams launching AI products globally.
 
 **[Full directory](docs/en/catalog.md)** · [Playbooks](docs/en/playbooks.md#playbooks)
 
+![Eleven product icons from the catalog, including OpenAI, Claude, Gemini, Vercel, Cloudflare, Stripe, and Paddle](assets/overview/product-map.svg)
+
 <!-- layers:start -->
 
 ## AI models and providers
@@ -45,7 +47,7 @@ Edit one category JSON file, generate and check the catalogs, then open a PR. Se
 
 ## Project Case Studies
 
-[Read the project case studies](docs/en/case-studies.md).
+[Read the project case studies](docs/en/playbooks.md#project-case-studies).
 
 ## References
 
