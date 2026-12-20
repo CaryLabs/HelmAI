@@ -2,7 +2,7 @@
 
 # AI 模型、模型仓库与网关
 
-[HelmAI](../../../README.zh.md) / [工具目录](../catalog.md) / [模型基础](../catalog.md#foundation)
+[HelmAI](../../../README.md) / [工具目录](../catalog.md) / [模型基础](../catalog.md#foundation)
 
 **简体中文** · [English](../../en/tools/models.md)
 

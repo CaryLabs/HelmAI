@@ -2,7 +2,7 @@
 
 # 收录与发布
 
-[HelmAI](../../../README.zh.md) / [工具目录](../catalog.md) / [发布与商业化](../catalog.md#launch-layer)
+[HelmAI](../../../README.md) / [工具目录](../catalog.md) / [发布与商业化](../catalog.md#launch-layer)
 
 **简体中文** · [English](../../en/tools/launch.md)
 

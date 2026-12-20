@@ -2,7 +2,7 @@
 
 # 浏览器扩展
 
-[HelmAI](../../../README.zh.md) / [工具目录](../catalog.md) / [产品构建与交付](../catalog.md#delivery)
+[HelmAI](../../../README.md) / [工具目录](../catalog.md) / [产品构建与交付](../catalog.md#delivery)
 
 **简体中文** · [English](../../en/tools/extensions.md)
 

@@ -10,7 +10,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("zh", "en")
-HOME_README = {"en": "README.md", "zh": "README.zh.md"}
+HOME_README = {"en": "README.en.md", "zh": "README.md"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 THREADKEEP = re.compile(r"(?i)(?:^|\.)threadkp\.com\Z")
 GENERATED = "<!-- Generated from catalog/*.json; do not edit this page directly. -->"
