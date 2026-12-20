@@ -67,6 +67,8 @@ def load_catalog(data_dir):
     records = []
     seen_urls, seen_orders = {}, set()
     for path in sorted(data_dir.glob("*.json")):
+        if path.name == "_layers.json":
+            continue
         if not SLUG.fullmatch(path.stem):
             fail(path.name, "filename must be a kebab-case category slug")
         try:
@@ -109,7 +111,45 @@ def load_catalog(data_dir):
     return sorted(records, key=lambda x: x[1]["order"])
 
 
-def render(records, lang):
+def load_layers(root, records):
+    path = root / "catalog/_layers.json"
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+    except (ValueError, OSError) as exc:
+        fail(path.name, str(exc))
+    if not isinstance(items, list) or not items:
+        fail(path.name, "expected a non-empty array of layers")
+    known, seen, layer_ids = dict(records), set(), set()
+    for i, item in enumerate(items, 1):
+        where = f"{path.name}[{i}]"
+        exact_fields(item, {"id", "title", "description", "categories"}, set(), where)
+        slug = item["id"]
+        if not isinstance(slug, str) or not SLUG.fullmatch(slug) or slug in layer_ids or slug in known:
+            fail(where, "layer id must be a unique slug distinct from category slugs")
+        layer_ids.add(slug)
+        if not (root / "assets" / "icons" / f"{slug}.svg").is_file():
+            fail(where, f"missing icon: {slug}.svg")
+        for key in ("title", "description"):
+            exact_fields(item[key], set(LANGUAGES), set(), f"{where}.{key}")
+            for locale, value in item[key].items():
+                one_line(value, f"{where}.{key}.{locale}")
+        categories = item["categories"]
+        if not isinstance(categories, list) or not categories:
+            fail(where, "expected at least one category")
+        for category in categories:
+            if not isinstance(category, str) or category not in known or category in seen:
+                fail(where, f"unknown or repeated category {category!r}")
+            seen.add(category)
+    if missing := known.keys() - seen:
+        fail(path.name, f"unassigned categories {sorted(missing)}")
+    return items
+
+
+def icon(layer, prefix):
+    return f'<img src="{prefix}assets/icons/{layer["id"]}.svg" width="24" height="24" alt="">'
+
+
+def render(records, lang, layers=None):
     en = lang == "en"
     switch = "[简体中文](../zh/catalog.md) · **English**" if en else "**简体中文** · [English](../en/catalog.md)"
     home = "../../README.en.md" if en else "../../README.md"
@@ -119,23 +159,54 @@ def render(records, lang):
     cols = "| Tool | Use it for | Watch for |" if en else "| 工具 | 适合做什么 | 使用边界 |"
     generated = "Generated from catalog/*.json; do not edit this page directly."
     out = [f"<!-- {generated} -->", "", name, "", f"{switch} · [HelmAI]({home})", "", number, ""]
-    out.extend(f"- [{c['title'][lang]}](#{slug})" for slug, c in records)
-    for slug, c in records:
-        out += ["", f'<a name="{slug}"></a>', f"## {c['order']:02d} · {c['title'][lang]}", "", cols, "| --- | --- | --- |"]
+    lookup = dict(records)
+
+    def category(slug, level):
+        c = lookup[slug]
+        out.extend(["", f'<a name="{slug}"></a>', f"{level} {c['title'][lang]}", "", cols, "| --- | --- | --- |"])
         for item in c["tools"]:
             t = item[lang]
             note = f" {t['note']}" if t.get("note") else ""
             out.append(f"| [{t['name']}]({item['url']}){note} | {t['use']} | {t['limits']} |")
         if "notes" in c:
-            out += ["", c["notes"][lang]]
+            out.extend(["", c["notes"][lang]])
+
+    if layers is None:
+        out.extend(f"- [{c['title'][lang]}](#{slug})" for slug, c in records)
+        for slug, _ in records:
+            category(slug, "##")
+    else:
+        for layer in layers:
+            out.append(f'- [{layer["title"][lang]}](#{layer["id"]})')
+            out.extend(f'  - [{lookup[slug]["title"][lang]}](#{slug})' for slug in layer["categories"])
+        for layer in layers:
+            out.extend(["", f'<a name="{layer["id"]}"></a>',
+                        f'## {icon(layer, "../../")} {layer["title"][lang]}',
+                        "", layer["description"][lang]])
+            for slug in layer["categories"]:
+                category(slug, "###")
     return "\n".join(out) + "\n"
 
 
-def verify_section_links(root, generated):
+def readme_with_layers(path, lang, layers):
+    start, end = "<!-- layers:start -->", "<!-- layers:end -->"
+    text = path.read_text(encoding="utf-8")
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        fail(path.name, "expected one ordered layer navigation marker pair")
+    heading = "## Tool layers" if lang == "en" else "## 按层浏览"
+    header = "| Layer | What you will find |" if lang == "en" else "| 层级 | 这一层解决什么 |"
+    rows = [start, "", heading, "", header, "| --- | --- |"]
+    for layer in layers:
+        rows.append(f'| {icon(layer, "")} [{layer["title"][lang]}](docs/{lang}/catalog.md#{layer["id"]}) | {layer["description"][lang]} |')
+    rows += ["", end]
+    return text[:text.index(start)] + "\n".join(rows) + text[text.index(end) + len(end):]
+
+
+def verify_section_links(root, generated, homepages):
     for lang in LANGUAGES:
         directory = root / "docs" / lang
         readme = root / ("README.md" if lang == "zh" else "README.en.md")
-        text = readme.read_text(encoding="utf-8")
+        text = homepages[lang]
         # The two homepages link to custom anchors. Verify them without needing GitHub or a network request.
         paths = {f"docs/{lang}/catalog.md": generated[lang],
                  f"docs/{lang}/playbooks.md": (directory / "playbooks.md").read_text(encoding="utf-8")}
@@ -159,11 +230,17 @@ def main():
     args = parser.parse_args()
     try:
         records = load_catalog(ROOT / "catalog")
-        outputs = {lang: render(records, lang) for lang in LANGUAGES}
-        verify_section_links(ROOT, outputs)
+        layers = load_layers(ROOT, records)
+        outputs = {lang: render(records, lang, layers) for lang in LANGUAGES}
         verify_case_link_policy(ROOT, outputs)
-        for lang, body in outputs.items():
-            path = ROOT / "docs" / lang / "catalog.md"
+        pages = [(ROOT / "docs" / lang / "catalog.md", body) for lang, body in outputs.items()]
+        homes = {}
+        for lang in LANGUAGES:
+            home = ROOT / ("README.md" if lang == "zh" else "README.en.md")
+            homes[lang] = readme_with_layers(home, lang, layers)
+            pages.append((home, homes[lang]))
+        verify_section_links(ROOT, outputs, homes)
+        for path, body in pages:
             if args.check:
                 if not path.is_file() or path.read_text(encoding="utf-8") != body:
                     fail(path.relative_to(ROOT), "out of date; run python3 scripts/catalog.py")

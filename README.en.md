@@ -8,10 +8,24 @@ Find a tool by the job you need to do: validate a market, build a product, deplo
 
 Full directory: [简体中文](docs/zh/catalog.md) · [English](docs/en/catalog.md)
 
+<!-- layers:start -->
+
+## Tool layers
+
+| Layer | What you will find |
+| --- | --- |
+| <img src="assets/icons/foundation.svg" width="24" height="24" alt=""> [Model Foundations](docs/en/catalog.md#foundation) | Choose a model, open weights, or a way to access models. |
+| <img src="assets/icons/delivery.svg" width="24" height="24" alt=""> [Build and Deliver](docs/en/catalog.md#delivery) | Integrate the model, test it, and ship the app or extension. |
+| <img src="assets/icons/launch-layer.svg" width="24" height="24" alt=""> [Launch and Monetize](docs/en/catalog.md#launch-layer) | Set up payments, launch and get indexed, and explain the product. |
+| <img src="assets/icons/growth.svg" width="24" height="24" alt=""> [Research and Growth](docs/en/catalog.md#growth) | Find real demand and use feedback and analytics to decide what to change. |
+
+<!-- layers:end -->
+
 ## Start with your next decision
 
 | I need to… | Go to |
 | --- | --- |
+| Choose a model or a way to access models | [AI Models, Hubs, and Gateways](docs/en/catalog.md#models) |
 | Validate an English-language search term | [Research and competitors](docs/en/catalog.md#research) |
 | Build a landing page, localize a product, or connect a model | [Building and models](docs/en/catalog.md#build) |
 | Register a domain or separate staging from production | [Domains and deployment](docs/en/catalog.md#deploy) |
@@ -33,6 +47,7 @@ Edit one category JSON file, generate and check the catalogs, then open a PR. Se
 
 ## References
 
+- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools) inspired the category navigation and visual cues. HelmAI uses original icons and puts model choice and access in a dedicated foundation layer.
 - [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools) informed the coverage of indie development tools. Entries here link to their own official sources rather than inheriting its pricing, eligibility, or sponsor choices.
 - [Awesome](https://github.com/sindresorhus/awesome) and [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) informed the directory structure and editorial format.
 - [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup) informed the distinction between listing candidates and actual submission.

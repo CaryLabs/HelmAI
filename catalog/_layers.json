@@ -1,0 +1,64 @@
+[
+  {
+    "id": "foundation",
+    "title": {
+      "zh": "模型基础",
+      "en": "Model Foundations"
+    },
+    "description": {
+      "zh": "先选模型、开源权重或模型接入渠道。",
+      "en": "Choose a model, open weights, or a way to access models."
+    },
+    "categories": [
+      "models"
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": {
+      "zh": "产品构建与交付",
+      "en": "Build and Deliver"
+    },
+    "description": {
+      "zh": "把模型接进产品，再做评测、扩展和部署。",
+      "en": "Integrate the model, test it, and ship the app or extension."
+    },
+    "categories": [
+      "build",
+      "ai-ops",
+      "extensions",
+      "deploy"
+    ]
+  },
+  {
+    "id": "launch-layer",
+    "title": {
+      "zh": "发布与商业化",
+      "en": "Launch and Monetize"
+    },
+    "description": {
+      "zh": "收款、收录、发布，再把产品用法讲清楚。",
+      "en": "Set up payments, launch and get indexed, and explain the product."
+    },
+    "categories": [
+      "payments",
+      "launch",
+      "docs-assets"
+    ]
+  },
+  {
+    "id": "growth",
+    "title": {
+      "zh": "需求验证与增长",
+      "en": "Research and Growth"
+    },
+    "description": {
+      "zh": "找真实需求，用数据和反馈决定接下来改什么。",
+      "en": "Find real demand and use feedback and analytics to decide what to change."
+    },
+    "categories": [
+      "research",
+      "analytics"
+    ]
+  }
+]

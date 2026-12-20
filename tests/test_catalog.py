@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 from unittest.mock import patch
 
 from scripts import catalog
@@ -85,9 +86,11 @@ class CatalogTests(unittest.TestCase):
     def test_check_cli_fails_on_drift_without_rewriting(self):
         root = self.directory
         (root / "catalog").mkdir()
-        (root / "README.md").write_text("# Chinese")
-        (root / "README.en.md").write_text("# English")
+        markers = "\n\n<!-- layers:start -->\n<!-- layers:end -->\n"
+        (root / "README.md").write_text("# Chinese" + markers)
+        (root / "README.en.md").write_text("# English" + markers)
         (root / "catalog/example.json").write_text(json.dumps(self.payload))
+        self.write_layers(root, ["example"])
         for lang in catalog.LANGUAGES:
             (root / "docs" / lang).mkdir(parents=True)
             (root / "docs" / lang / "playbooks.md").write_text("# Playbooks")
@@ -99,6 +102,45 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(catalog.main(), 1)
         self.assertIn("out of date", errors.getvalue())
         self.assertEqual(stale.read_text(),"stale")
+
+    def write_layers(self, root, categories):
+        icon_dir = root / "assets/icons"
+        icon_dir.mkdir(parents=True, exist_ok=True)
+        (icon_dir / "foundation.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        (root / "catalog/_layers.json").write_text(json.dumps([{
+            "id":"foundation", "title":{"zh":"基础","en":"Foundation"},
+            "description":{"zh":"说明","en":"Description"}, "categories":categories,
+        }]))
+
+    def test_layer_mapping_rejects_repeated_and_missing_categories(self):
+        root = self.directory
+        data_dir = root / "catalog"
+        data_dir.mkdir()
+        (data_dir / "example.json").write_text(json.dumps(self.payload))
+        other = copy.deepcopy(self.payload)
+        other["order"] = 2
+        other["tools"][0]["url"] = "https://example.com/other"
+        (data_dir / "other.json").write_text(json.dumps(other))
+        records = catalog.load_catalog(data_dir)
+        self.write_layers(root, ["example", "example"])
+        with self.assertRaisesRegex(ValueError, "repeated category"):
+            catalog.load_layers(root, records)
+        self.write_layers(root, ["example"])
+        with self.assertRaisesRegex(ValueError, "unassigned categories"):
+            catalog.load_layers(root, records)
+
+    def test_repository_model_layer_is_first_with_valid_local_icons(self):
+        root = catalog.ROOT
+        records = catalog.load_catalog(root / "catalog")
+        layers = catalog.load_layers(root, records)
+        self.assertEqual(layers[0]["id"], "foundation")
+        self.assertEqual(layers[0]["categories"], ["models"])
+        model_names = {item["en"]["name"] for item in dict(records)["models"]["tools"]}
+        self.assertTrue({"OpenAI API", "Claude API", "Gemini API"} <= model_names)
+        for layer in layers:
+            image = ElementTree.parse(root / "assets/icons" / f'{layer["id"]}.svg').getroot()
+            self.assertEqual(image.tag, "{http://www.w3.org/2000/svg}svg")
+            self.assertEqual(image.get("viewBox"), "0 0 28 28")
 
     def test_repository_check(self):
         run = subprocess.run(["python3", str(catalog.ROOT/"scripts/catalog.py"),"--check"],capture_output=True,text=True)

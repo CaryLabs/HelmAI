@@ -14,10 +14,24 @@
 
 完整目录： [简体中文](docs/zh/catalog.md) · [English](docs/en/catalog.md)
 
+<!-- layers:start -->
+
+## 按层浏览
+
+| 层级 | 这一层解决什么 |
+| --- | --- |
+| <img src="assets/icons/foundation.svg" width="24" height="24" alt=""> [模型基础](docs/zh/catalog.md#foundation) | 先选模型、开源权重或模型接入渠道。 |
+| <img src="assets/icons/delivery.svg" width="24" height="24" alt=""> [产品构建与交付](docs/zh/catalog.md#delivery) | 把模型接进产品，再做评测、扩展和部署。 |
+| <img src="assets/icons/launch-layer.svg" width="24" height="24" alt=""> [发布与商业化](docs/zh/catalog.md#launch-layer) | 收款、收录、发布，再把产品用法讲清楚。 |
+| <img src="assets/icons/growth.svg" width="24" height="24" alt=""> [需求验证与增长](docs/zh/catalog.md#growth) | 找真实需求，用数据和反馈决定接下来改什么。 |
+
+<!-- layers:end -->
+
 ## 从当前任务开始
 
 | 我需要… | 去哪里 |
 | --- | --- |
+| 选模型、模型仓库或统一接入渠道 | [AI 模型、模型仓库与网关](docs/zh/catalog.md#models) |
 | 验证某个英文关键词是不是有人搜 | [需求与竞品](docs/zh/catalog.md#research) |
 | 做落地页、补多语言，或给产品接入模型 | [建站与模型](docs/zh/catalog.md#build) |
 | 买域名，把预览和生产环境分开 | [域名与部署](docs/zh/catalog.md#deploy) |
@@ -35,6 +49,7 @@
 
 ## 参考的开源目录
 
+- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools)：参考其类别导航与图标辨识度；HelmAI 把模型及模型接入提升为独立基础层，并使用原创图标。
 - [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools)：参考独立开发者常用的框架、登录、托管、扩展、文档和录屏分类。新增条目指向各自官方入口；不沿用原清单的免费额度、地区可用性或赞助排序。这里另外保留面向 AI 产品的需求验证、模型评测和交付验收流程。
 - [Awesome](https://github.com/sindresorhus/awesome)：参考短描述、主题分类与清单维护规则。
 - [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted)：参考类别导航和条目元信息，不挪用其清单内容。

@@ -51,21 +51,6 @@
       }
     },
     {
-      "url": "https://huggingface.co/models",
-      "zh": {
-        "name": "Hugging Face Models",
-        "note": "",
-        "use": "按任务查看模型卡，例如 OCR、语音转文字和图像生成",
-        "limits": "模型能下载不等于可商用；先查许可证、硬件需求和数据条款"
-      },
-      "en": {
-        "name": "Hugging Face Models",
-        "note": "",
-        "use": "Compare model cards for OCR, audio, or image generation",
-        "limits": "Read each license, model requirements, and data terms"
-      }
-    },
-    {
       "url": "https://docs.opensaas.sh/",
       "zh": {
         "name": "Open SaaS",

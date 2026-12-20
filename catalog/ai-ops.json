@@ -36,21 +36,6 @@
       }
     },
     {
-      "url": "https://openrouter.ai/docs",
-      "zh": {
-        "name": "OpenRouter",
-        "note": "",
-        "use": "用一个接口试不同来源的模型，快速缩小候选",
-        "limits": "模型、供应商、路由与数据政策不是一回事；生产环境先检查费用和数据保留要求"
-      },
-      "en": {
-        "name": "OpenRouter",
-        "note": "",
-        "use": "Try models from different providers through one API",
-        "limits": "Models, routing, and provider retention terms differ"
-      }
-    },
-    {
       "url": "https://resend.com/docs",
       "zh": {
         "name": "Resend",
