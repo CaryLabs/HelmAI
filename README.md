@@ -190,6 +190,14 @@
 
 **这个目录站怎么落地：** 先用 GitHub README 验证分类；等某一类条目太多、用户需要搜索或直接分享分类时，用 **VitePress + GitHub Pages** 做静态目录。第一版只做首页、分类页和收录说明，不做投稿后台、排行榜或登录。保留每条工具的官方原址和验证日期；首页按任务分流，不按与维护者的关系排序。
 
+## Project Case Studies
+
+### Threadkeep: From Handwritten Scans to Editable Word
+
+[Threadkeep](https://threadkp.com/) turns handwritten notes, letters, and scanned PDFs into editable text. Users can select pages, compare flagged words with the original handwriting, and export to Word or TXT.
+
+**Try this acceptance test:** Use a three-page synthetic handwritten PDF and select only pages 1 and 3. Export to Word. Check that both pages are in the expected order, page 2 is absent, and uncertain words can be reviewed against the original. Record transcription errors, time spent correcting them, and processing cost per page.
+
 ## 收录与维护规则
 
 - **入选理由写任务，不写宣传语。** 能说明具体用途、给出官方链接，并指出至少一个适用边界，才收录。
