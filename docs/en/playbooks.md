@@ -60,3 +60,12 @@ Example: **convert handwritten notes to Word**. This illustrates the process; it
 | Exports without payments | Checkout and provider records | Verify the payment flow and fit of the offer; a checkout click is not revenue |
 
 Start with four events: `tool_started`, `result_succeeded`, `export_completed`, and `purchase_confirmed`. Record only needed attributes such as source, file format, and error type. Do not send file contents, filenames, credentials, or verification codes to analytics. Use server-side payment records to reconcile revenue. Judge launches and directory submissions by referrals and actual product use, not link counts alone.
+
+<a name="project-case-studies"></a>
+## Project Case Studies
+
+### Threadkeep: Turn Handwritten Notes and Scanned PDFs into Editable Text
+
+[Threadkeep](https://threadkp.com/) converts handwritten notes, old letters, and scanned PDFs into editable text. Select the pages you need, compare flagged words against the original handwriting, then export to **Word or TXT**.
+
+**Try this acceptance test:** Use a synthetic three-page handwritten PDF and select only pages 1 and 3. Export to Word. Check that the selected pages appear in the expected order, page 2 is absent, and flagged words can be reviewed against the original. Track transcription errors, correction time, and processing cost per page.
