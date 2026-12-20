@@ -25,3 +25,7 @@ python3 -m unittest discover -s tests
 - Use a direct official HTTPS URL. Supply `name`, `use`, and `limits` in both `zh` and `en`; `note` is optional. In the PR, say what you verified, when, and whether you are connected to the product.
 - Run the three commands above and commit the JSON plus both generated catalogs. Do not edit the generated pages directly.
 - Update both playbooks if a workflow changes. Case studies remain separate from tool listings.
+
+### GitHub Actions
+
+[CI workflow example](examples/catalog-checks.yml) runs the same checks. It is not active in this location; a maintainer with GitHub workflow-write permission can install it as `.github/workflows/catalog.yml`. Local checks do not depend on that installation.
