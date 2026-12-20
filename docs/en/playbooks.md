@@ -22,11 +22,11 @@
 
 ### A. Validate one U.S. English query with one page
 
-Example: **convert handwritten notes to Word**. This illustrates the process; it is not a claim about demand or growth.
+Example: **combine screenshots vertically**. This illustrates the process; it is not a claim about demand or growth.
 
 1. Check the United States separately for the last 7 and 30 days. Compare with one or two similar-size terms in Trends and record Keyword Planner estimates separately. Never convert a Trends score into a search count.
 2. Inspect ten search results. Separate usable tools, tutorials, downloads, and brand pages. Try two close competitors and note signup requirements, inputs, and exports. Turn any gap into a concrete task.
-3. Build one public page with a synthetic example, one main action, and an export a visitor can inspect. Avoid making the homepage, docs, and workspace all compete for the same query.
+3. Build one page with three numbered sample screenshots. Let visitors stack them from top to bottom and download a PNG. Check that the images keep their order and that none gets cropped.
 4. Show it to five people who recently did the task. Observe who starts, finishes, and downloads. Five users can reveal friction; they cannot establish market size.
 
 **Record:** query, region, period, source, two competitors, observed gap, and test result. Mark missing data as unknown. If people start but do not finish, investigate the workflow before writing off demand.
