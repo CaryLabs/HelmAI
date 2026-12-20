@@ -1,0 +1,57 @@
+{
+  "order": 7,
+  "title": {
+    "zh": "AI 评测、成本与通知",
+    "en": "AI operations"
+  },
+  "tools": [
+    {
+      "url": "https://www.promptfoo.dev/docs/intro/",
+      "zh": {
+        "name": "Promptfoo",
+        "note": "· 开源项目",
+        "use": "用固定样本和断言比较提示词及模型，保留评测结果",
+        "limits": "这是功能评测，不替代人工检查；调用付费模型可能产生费用"
+      },
+      "en": {
+        "name": "Promptfoo",
+        "note": "",
+        "use": "Compare prompts and models against fixed functional tests",
+        "limits": "Automated checks do not replace manual review; model calls can cost money"
+      },
+      "icon": "promptfoo.png"
+    },
+    {
+      "url": "https://langfuse.com/docs",
+      "zh": {
+        "name": "Langfuse",
+        "note": "· 可自托管",
+        "use": "追踪模型请求耗时、运行记录与费用，定位质量或成本变化",
+        "limits": "默认不要把客户原文发送到观测系统；先决定哪些字段可记，哪些要过滤"
+      },
+      "en": {
+        "name": "Langfuse",
+        "note": "",
+        "use": "Trace model latency, output quality, and cost",
+        "limits": "Filter sensitive data before sending observability events"
+      },
+      "icon": "langfuse.png"
+    },
+    {
+      "url": "https://resend.com/docs",
+      "zh": {
+        "name": "Resend",
+        "note": "",
+        "use": "发送登录、收据或任务完成等事务邮件",
+        "limits": "域名验证与收件不是一回事；在目标邮箱实际查收一封测试邮件再上线"
+      },
+      "en": {
+        "name": "Resend",
+        "note": "",
+        "use": "Send receipts, sign-in messages, or task completion notices",
+        "limits": "Verify actual arrival in a test inbox, not just domain verification"
+      },
+      "icon": "resend.png"
+    }
+  ]
+}

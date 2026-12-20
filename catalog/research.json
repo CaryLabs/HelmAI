@@ -1,0 +1,73 @@
+{
+  "order": 1,
+  "title": {
+    "zh": "需求与竞品",
+    "en": "Research and competitors"
+  },
+  "tools": [
+    {
+      "url": "https://trends.google.com/trends/",
+      "zh": {
+        "name": "Google Trends",
+        "note": "",
+        "use": "比较美国近 7 天、30 天的英文关键词走势，区分突发与季节性",
+        "limits": "0–100 是相对热度，不是搜索次数；低热度不等于没人搜"
+      },
+      "en": {
+        "name": "Google Trends",
+        "note": "",
+        "use": "Compare U.S. English trends across 7- and 30-day windows",
+        "limits": "The 0–100 scale is relative, not a query count"
+      },
+      "icon": "google-trends.png"
+    },
+    {
+      "url": "https://ads.google.com/home/tools/keyword-planner/",
+      "zh": {
+        "name": "Google Keyword Planner",
+        "note": "",
+        "use": "按国家看搜索量估算和相关词",
+        "limits": "需要 Google Ads 入口；数据可能是区间，不代表你的站能获得的流量"
+      },
+      "en": {
+        "name": "Google Keyword Planner",
+        "note": "",
+        "use": "Estimate search demand by market and find related terms",
+        "limits": "Requires Google Ads access; ranges do not predict your traffic"
+      },
+      "icon": "google-ads.svg"
+    },
+    {
+      "url": "https://www.reddit.com/search/",
+      "zh": {
+        "name": "Reddit Search",
+        "note": "",
+        "use": "找用户原话、替代方案和抱怨，尤其是「现有产品哪里不好用」",
+        "limits": "评论是定性线索，不是市场规模；先看社区发布规则"
+      },
+      "en": {
+        "name": "Reddit Search",
+        "note": "",
+        "use": "Find the language people use, complaints, and workarounds",
+        "limits": "Posts are qualitative signals; follow community rules"
+      },
+      "icon": "reddit.png"
+    },
+    {
+      "url": "https://www.producthunt.com/",
+      "zh": {
+        "name": "Product Hunt",
+        "note": "",
+        "use": "看竞品的定位、演示和发布评论",
+        "limits": "点赞和榜单名次不等于留存、收入，也不代表 Google 需求"
+      },
+      "en": {
+        "name": "Product Hunt",
+        "note": "",
+        "use": "Compare positioning, demos, and launch feedback",
+        "limits": "Votes are not evidence of search demand, revenue, or retention"
+      },
+      "icon": "product-hunt.png"
+    }
+  ]
+}

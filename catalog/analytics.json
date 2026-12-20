@@ -1,0 +1,89 @@
+{
+  "order": 6,
+  "title": {
+    "zh": "分析与反馈",
+    "en": "Analytics and feedback"
+  },
+  "tools": [
+    {
+      "url": "https://support.google.com/analytics/answer/10089681",
+      "zh": {
+        "name": "Google Analytics",
+        "note": "",
+        "use": "看来源、入口页，以及“完成首个任务”等重要行为",
+        "limits": "网站事件不能单独证明实际付款；收入对账看支付后台"
+      },
+      "en": {
+        "name": "Google Analytics",
+        "note": "",
+        "use": "Check sources, landing pages, and product events",
+        "limits": "Analytics events are not your revenue ledger"
+      },
+      "icon": "google-analytics.svg"
+    },
+    {
+      "url": "https://github.com/plausible/community-edition",
+      "zh": {
+        "name": "Plausible Community Edition",
+        "note": "· 开源",
+        "use": "自部署轻量流量分析，跟踪少量目标事件",
+        "limits": "自部署不等于零成本；托管服务与开源版本要分开看"
+      },
+      "en": {
+        "name": "Plausible Community Edition",
+        "note": "",
+        "use": "Self-host lightweight site analytics with a few goals",
+        "limits": "Self-hosting has operational costs; hosted and community versions differ"
+      },
+      "icon": "plausible.png"
+    },
+    {
+      "url": "https://posthog.com/docs",
+      "zh": {
+        "name": "PostHog",
+        "note": "",
+        "use": "看从上传、预览到导出的漏斗，找用户在哪一步放弃",
+        "limits": "不把上传内容、API 密钥或验证码写入事件；回放配置先脱敏"
+      },
+      "en": {
+        "name": "PostHog",
+        "note": "",
+        "use": "Inspect the funnel from upload to preview and export",
+        "limits": "Mask sensitive information before enabling recordings"
+      },
+      "icon": "posthog.png"
+    },
+    {
+      "url": "https://canny.io/",
+      "zh": {
+        "name": "Canny",
+        "note": "",
+        "use": "归类用户反馈与卡点，区分个别建议和反复出现的需求",
+        "limits": "投票只反映愿意留言的人；用实际使用数据验证优先级"
+      },
+      "en": {
+        "name": "Canny",
+        "note": "",
+        "use": "Group recurring requests and feedback",
+        "limits": "Votes reflect people who chose to respond; check behavior too"
+      },
+      "icon": "canny.png"
+    },
+    {
+      "url": "https://umami.is/docs",
+      "zh": {
+        "name": "Umami",
+        "note": "· 可自托管",
+        "use": "只关心来源、页面访问和少量自定义事件时，作为轻量分析候选",
+        "limits": "自托管需自己负责维护和备份；收入仍用支付后台对账"
+      },
+      "en": {
+        "name": "Umami",
+        "note": "",
+        "use": "Run lightweight traffic and custom-event tracking",
+        "limits": "Self-hosted deployments need maintenance and backups"
+      },
+      "icon": "umami.png"
+    }
+  ]
+}

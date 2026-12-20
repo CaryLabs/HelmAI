@@ -1,0 +1,88 @@
+{
+  "order": 5,
+  "title": {
+    "zh": "收录与发布",
+    "en": "Search indexing and launch"
+  },
+  "tools": [
+    {
+      "url": "https://search.google.com/search-console/",
+      "zh": {
+        "name": "Google Search Console",
+        "note": "",
+        "use": "提交站点地图、查公开页面的收录状态和搜索表现",
+        "limits": "请求编入索引不保证收录；别把有意 noindex 的工作区当作工具落地页提交"
+      },
+      "en": {
+        "name": "Google Search Console",
+        "note": "",
+        "use": "Submit sitemaps and inspect public pages and search performance",
+        "limits": "Requesting indexing does not guarantee it"
+      },
+      "icon": "google-search-console.svg"
+    },
+    {
+      "url": "https://www.bing.com/webmasters/",
+      "zh": {
+        "name": "Bing Webmaster Tools",
+        "note": "",
+        "use": "检查 Bing 的站点验证、页面抓取和搜索表现",
+        "limits": "验证站点与提交站点地图是两件事，验证文件必须放在正确的公开地址"
+      },
+      "en": {
+        "name": "Bing Webmaster Tools",
+        "note": "",
+        "use": "Verify a site, inspect crawling, and review Bing performance",
+        "limits": "Site verification and sitemap submission are separate steps"
+      },
+      "icon": "bing.png"
+    },
+    {
+      "url": "https://www.indexnow.org/",
+      "zh": {
+        "name": "IndexNow",
+        "note": "",
+        "use": "主动通知参与的搜索引擎某个公开 URL 新增、更新或删除",
+        "limits": "通知不等于收录，也不是替 Google Search Console 提交"
+      },
+      "en": {
+        "name": "IndexNow",
+        "note": "",
+        "use": "Notify participating engines about added, changed, or deleted URLs",
+        "limits": "A notification is not indexing and does not replace Search Console"
+      },
+      "icon": "indexnow.png"
+    },
+    {
+      "url": "https://help.producthunt.com/en/",
+      "zh": {
+        "name": "Product Hunt 发布指南",
+        "note": "",
+        "use": "准备产品的一句话介绍、截图与首发反馈渠道",
+        "limits": "把发布当作用户获取实验，不只看票数或外链；按平台规则发布"
+      },
+      "en": {
+        "name": "Product Hunt launch guidance",
+        "note": "",
+        "use": "Prepare a short description, screenshots, and an initial feedback channel",
+        "limits": "Follow the platform's rules; measure meaningful referrals, not only votes"
+      },
+      "icon": "product-hunt.png"
+    },
+    {
+      "url": "https://github.com/mmmmingos/where-to-submit-your-startup",
+      "zh": {
+        "name": "Where to Submit Your Startup",
+        "note": "· 开源清单",
+        "use": "按免费、付费或要求徽章筛选候选目录",
+        "limits": "它是候选名单，不是自动提交工具；投之前查类目、收费和条目是否公开"
+      },
+      "en": {
+        "name": "Where to Submit Your Startup",
+        "note": "",
+        "use": "Find candidate directories by fee and badge requirements",
+        "limits": "Not an auto-submitter; verify each directory's fit, fee, and public listing"
+      }
+    }
+  ]
+}
