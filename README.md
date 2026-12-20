@@ -2,6 +2,10 @@
 
 **简体中文** · [English](README.en.md)
 
+![HelmAI：从模型选型到上线与增长的 AI 产品出海工具箱](assets/banners/helmai-zh.svg)
+
+**[浏览完整目录](docs/zh/catalog.md)** · [从 AI 模型开始](docs/zh/tools/models.md) · [看实战流程](docs/zh/playbooks.md#playbooks)
+
 > **HelmAI 是一份面向独立开发者和小团队的 AI 产品出海工具目录。** 从验证海外需求、搭建产品到上线、收款和获客，按当前要解决的任务找工具，而不是从一长串应用里猜该用哪个。
 
 *An open toolkit for indie builders launching AI products globally.*
@@ -11,8 +15,6 @@
 - **4 条实战流程**：从一页需求验证到模型评测、测试付款、发布后排查，附可核对的验收点。
 
 这里不做付费排名，不默认推荐维护者自己的产品。收录范围包括开源项目与商业服务；新增工具和纠错都欢迎通过 Issue 或 Pull Request 提交。
-
-完整目录： [简体中文](docs/zh/catalog.md) · [English](docs/en/catalog.md)
 
 <!-- layers:start -->
 

@@ -2,11 +2,13 @@
 
 [简体中文](README.md) · **English**
 
+![HelmAI: An AI product toolkit from model selection to global launch](assets/banners/helmai-en.svg)
+
+**[Browse the catalog](docs/en/catalog.md)** · [Start with AI models](docs/en/tools/models.md) · [Read the playbooks](docs/en/playbooks.md#playbooks)
+
 > An open toolkit for indie developers and small teams building AI products for international markets.
 
 Find a tool by the job you need to do: validate a market, build a product, deploy it, accept payments, get discovered, or measure what happens next. Each entry links to an official source and explains a practical use and a limitation. This is a directory, not a ranking. It includes both open-source projects and commercial services.
-
-Full directory: [简体中文](docs/zh/catalog.md) · [English](docs/en/catalog.md)
 
 <!-- layers:start -->
 
