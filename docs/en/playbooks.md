@@ -66,6 +66,6 @@ Start with four events: `tool_started`, `result_succeeded`, `export_completed`, 
 
 ### Threadkeep: Scan three pages, export two
 
-Say you scan three notebook pages but only need the first and last in Word. In Threadkeep, select pages 1 and 3. If a word is flagged, compare it with the scan before exporting. You can save the text as a Word file or plain text.
+Say you scan three notebook pages but only need the first and last in Word. In [Threadkeep](https://threadkp.com/), select pages 1 and 3. If a word is flagged, compare it with the scan before exporting. You can save the text as a Word file or plain text.
 
 To test it yourself, write a different sentence on each page of a sample PDF. Export to Word, then check that the first sentence comes before the last and the middle one is missing. If you’re comparing OCR tools, count what each one gets wrong and time how long it takes to fix the text. When you have the billing data, note the cost per page too.

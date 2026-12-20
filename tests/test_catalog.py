@@ -210,12 +210,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(images), 11)
         self.assertTrue(all(img.get("{http://www.w3.org/1999/xlink}href", "").startswith("data:image/png;base64,") for img in images))
 
-    def test_threadkeep_case_is_unlinked(self):
+    def test_threadkeep_link_is_inside_english_project_case_studies(self):
         path = catalog.ROOT / "docs/en/playbooks.md"
-        _, case = path.read_text().split('\n<a name="project-case-studies"></a>\n', 1)
-        self.assertIn("### Threadkeep:", case)
-        self.assertNotIn("threadkp.com", case)
-        catalog.verify_case_link_policy(catalog.ROOT, {})
+        intro, case = path.read_text().split('\n<a name="project-case-studies"></a>\n', 1)
+        self.assertNotIn("threadkp.com", intro)
+        self.assertEqual(case.count("[Threadkeep](https://threadkp.com/)"), 1)
+        self.assertNotIn("threadkp.com", (catalog.ROOT / "docs/zh/playbooks.md").read_text())
 
     def test_default_home_is_english_and_links_to_chinese(self):
         root = catalog.ROOT
