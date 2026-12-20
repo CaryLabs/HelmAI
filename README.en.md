@@ -6,7 +6,7 @@ A directory for indie developers and small teams launching AI products globally.
 
 **[Full directory](docs/en/catalog.md)** · [Playbooks](docs/en/playbooks.md#playbooks)
 
-![Eleven product icons from the catalog, including OpenAI, Claude, Gemini, Vercel, and Stripe](assets/overview/product-map.svg)
+![Eleven product icons from the catalog, including OpenAI, Claude, Gemini, Vercel, Cloudflare, Stripe, and Paddle](assets/overview/product-map.svg)
 
 <!-- layers:start -->
 

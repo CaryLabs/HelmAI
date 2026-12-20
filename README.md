@@ -6,7 +6,7 @@
 
 **[完整目录](docs/zh/catalog.md)** · [实战手册](docs/zh/playbooks.md#playbooks)
 
-![目录中的 11 个产品图标，包括 OpenAI、Claude、Gemini、Vercel 和 Stripe](assets/overview/product-map.svg)
+![目录中的 11 个产品图标，包括 OpenAI、Claude、Gemini、Vercel、Cloudflare、Stripe 和 Paddle](assets/overview/product-map.svg)
 
 <!-- layers:start -->
 
