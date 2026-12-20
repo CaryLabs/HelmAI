@@ -2,7 +2,7 @@
 
 # 需求与竞品
 
-[HelmAI](../../../README.zh.md) / [工具目录](../catalog.md) / [需求验证与增长](../catalog.md#growth)
+[HelmAI](../../../README.md) / [工具目录](../catalog.md) / [需求验证与增长](../catalog.md#growth)
 
 **简体中文** · [English](../../en/tools/research.md)
 

@@ -2,7 +2,7 @@
 
 # Analytics and feedback
 
-[HelmAI](../../../README.md) / [Tool directory](../catalog.md) / [Research and Growth](../catalog.md#growth)
+[HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Research and Growth](../catalog.md#growth)
 
 [简体中文](../../zh/tools/analytics.md) · **English**
 

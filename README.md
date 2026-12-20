@@ -1,61 +1,60 @@
-# HelmAI | AI Product Launch Toolkit
+# HelmAI｜AI 产品出海工具箱
 
-**English** · [简体中文](README.zh.md)
+**简体中文** · [English](README.en.md)
 
-Picked a model? You still need somewhere to deploy, a way to take payments, and a reason to think people will use what you built. This is a directory for indie developers and small teams launching AI products abroad. Pick the job in front of you and check the options.
+想把一个 AI 小工具上线，选好模型只是第一步。还得找地方部署、接支付，看看有没有人搜。这里把这些工具按用途放在一起，点进去就能看怎么选、要留意什么。
 
-**[Full directory](docs/en/catalog.md)** · [Playbooks](docs/en/playbooks.md#playbooks)
+**[完整目录](docs/zh/catalog.md)** · [实战手册](docs/zh/playbooks.md#playbooks)
 
-![Eleven product icons from the catalog, including OpenAI, Claude, Gemini, Vercel, Cloudflare, Stripe, and Paddle](assets/overview/product-map.svg)
+![目录中的 11 个产品图标，包括 OpenAI、Claude、Gemini、Vercel、Cloudflare、Stripe 和 Paddle](assets/overview/product-map.svg)
 
 <!-- layers:start -->
 
-## AI models and providers
+## AI 模型与模型服务
 
 <img src="assets/products/openai.png" width="20" height="20" alt=""> [OpenAI API](https://developers.openai.com/api/docs/models) · <img src="assets/products/claude.png" width="20" height="20" alt=""> [Claude API](https://platform.claude.com/docs/en/models/overview) · <img src="assets/products/gemini.png" width="20" height="20" alt=""> [Gemini API](https://ai.google.dev/gemini-api/docs/models) · <img src="assets/products/hugging-face.png" width="20" height="20" alt=""> [Hugging Face Models](https://huggingface.co/models) · <img src="assets/products/openrouter.png" width="20" height="20" alt=""> [OpenRouter](https://openrouter.ai/docs)
 
-## Tool layers
+## 按层浏览
 
-| Layer | What you will find |
+| 层级 | 这一层解决什么 |
 | --- | --- |
-| [Model Foundations](docs/en/catalog.md#foundation) | Choose a model, open weights, or a way to access models. |
-| [Build and Deliver](docs/en/catalog.md#delivery) | Integrate the model, test it, and ship the app or extension. |
-| [Launch and Monetize](docs/en/catalog.md#launch-layer) | Set up payments, launch and get indexed, and explain the product. |
-| [Research and Growth](docs/en/catalog.md#growth) | Find real demand and use feedback and analytics to decide what to change. |
+| [模型基础](docs/zh/catalog.md#foundation) | 先选模型、开源权重或模型接入渠道。 |
+| [产品构建与交付](docs/zh/catalog.md#delivery) | 把模型接进产品，再做评测、扩展和部署。 |
+| [发布与商业化](docs/zh/catalog.md#launch-layer) | 收款、收录、发布，再把产品用法讲清楚。 |
+| [需求验证与增长](docs/zh/catalog.md#growth) | 找真实需求，用数据和反馈决定接下来改什么。 |
 
 <!-- layers:end -->
 
-## What are you trying to do?
+## 你现在卡在哪一步？
 
-| I need to… | Go to |
+| 我需要… | 去哪里 |
 | --- | --- |
-| Choose a model or a way to access models | [AI Models, Hubs, and Gateways](docs/en/tools/models.md) |
-| See if people in the U.S. search for this | [Research and competitors](docs/en/tools/research.md) |
-| Build a landing page, localize a product, or connect a model | [Building and models](docs/en/tools/build.md) |
-| Register a domain or separate staging from production | [Domains and deployment](docs/en/tools/deploy.md) |
-| Run a test payment or see who handles sales tax and VAT | [Payments and tax](docs/en/tools/payments.md) |
-| Get indexed and launch in public | [Search indexing and launch](docs/en/tools/launch.md) |
-| Find out where users stop: before trying, exporting, or paying | [Analytics and feedback](docs/en/tools/analytics.md) |
-| Run the same examples through two models and compare cost | [AI operations](docs/en/tools/ai-ops.md) |
-| Build a Chrome or Firefox extension | [Browser extensions](docs/en/tools/extensions.md) |
-| Turn Markdown into a directory site or record a demo | [Documentation and launch assets](docs/en/tools/docs-assets.md) |
-| Work through an example | [Four playbooks](docs/en/playbooks.md#playbooks) |
+| 选模型，或者想用一个接口试几个模型 | [AI 模型、模型仓库与网关](docs/zh/tools/models.md) |
+| 看看这个词在美国有没有人搜 | [需求与竞品](docs/zh/tools/research.md) |
+| 搭个页面、加英文版，或接模型 | [建站与模型](docs/zh/tools/build.md) |
+| 买域名，把预览和生产环境分开 | [域名与部署](docs/zh/tools/deploy.md) |
+| 用测试卡付一笔，弄清谁处理销售税或增值税 | [支付与税务](docs/zh/tools/payments.md) |
+| 提交给搜索引擎，或第一次对外发布 | [收录与发布](docs/zh/tools/launch.md) |
+| 看看用户是没开始用、没导出，还是没付款 | [分析与反馈](docs/zh/tools/analytics.md) |
+| 拿同一批样本试几个模型，算算哪家更划算 | [AI 评测、成本与通知](docs/zh/tools/ai-ops.md) |
+| 做 Chrome / Firefox 扩展 | [浏览器扩展](docs/zh/tools/extensions.md) |
+| 把 Markdown 变成独立目录站，或录制产品演示 | [文档、目录站与演示素材](docs/zh/tools/docs-assets.md) |
+| 想找个例子照着做 | [四条实战流程](docs/zh/playbooks.md#playbooks) |
 
-## Contributing
+## 参与贡献
 
-Found a broken link or a tool worth adding? Open a PR. The [contribution guide](CONTRIBUTING.md) shows what to edit and how to check it.
+链接失效了，或者有个工具值得补？欢迎提 PR。[贡献指南](CONTRIBUTING.md)里有改哪些文件、怎么核对。
 
-## Project Case Studies
+## 参考的开源目录
 
-[See the project examples](docs/en/playbooks.md#project-case-studies).
+- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools)：首页的产品图标拼图参考了这个项目。
+- [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools)：建站、登录、托管、浏览器扩展这些分类参考了这份清单。
+- [Awesome](https://github.com/sindresorhus/awesome)：参考它怎么用一句话说明每个条目。
+- [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted)：参考它怎么整理大目录。
+- [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup)：找发布渠道时，可以从这份清单开始。
 
-## References
+_付款费率、支持地区和数据规则可能会变，使用前以官方说明为准。_
 
-- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools) gave us the idea for the icon collage.
-- [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools) was a starting point for the framework, login, and hosting categories.
-- [Awesome](https://github.com/sindresorhus/awesome) and [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) show how to keep a long list readable.
-- [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup) is a useful place to look for launch sites.
+## 许可证
 
-## License
-
-The original content in this repository is available under the [MIT License](LICENSE). Third-party product icons are used for identification and are not covered by this repository’s MIT license.
+本仓库原创内容采用 [MIT 许可证](LICENSE)。第三方产品图标仅用于识别，各自权利归原持有人，不包含在本仓库 MIT 授权内。

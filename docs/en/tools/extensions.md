@@ -2,7 +2,7 @@
 
 # Browser extensions
 
-[HelmAI](../../../README.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
+[HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
 
 [简体中文](../../zh/tools/extensions.md) · **English**
 

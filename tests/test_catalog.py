@@ -123,8 +123,8 @@ class CatalogTests(unittest.TestCase):
         root = self.directory
         (root / "catalog").mkdir()
         markers = "\n\n<!-- layers:start -->\n<!-- layers:end -->\n"
-        (root / "README.zh.md").write_text("# Chinese" + markers)
-        (root / "README.md").write_text("# English" + markers)
+        (root / "README.md").write_text("# Chinese" + markers)
+        (root / "README.en.md").write_text("# English" + markers)
         (root / "catalog/example.json").write_text(json.dumps(self.payload))
         self.write_layers(root, ["example"])
         for lang in catalog.LANGUAGES:
@@ -199,7 +199,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_homepage_uses_the_product_collage_without_a_promotional_banner(self):
         root = catalog.ROOT
-        for home in ("README.md", "README.zh.md"):
+        for home in ("README.md", "README.en.md"):
             copy = (root / home).read_text()
             self.assertNotIn("assets/banners/", copy)
             self.assertNotIn("assets/icons/", copy)
@@ -217,14 +217,14 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(case.count("[Threadkeep](https://threadkp.com/)"), 1)
         self.assertNotIn("threadkp.com", (catalog.ROOT / "docs/zh/playbooks.md").read_text())
 
-    def test_default_home_is_english_and_links_to_chinese(self):
+    def test_default_home_is_chinese_and_links_to_english(self):
         root = catalog.ROOT
-        en = (root / "README.md").read_text()
-        zh = (root / "README.zh.md").read_text()
-        self.assertIn("**English** · [简体中文](README.zh.md)", en)
-        self.assertIn("**简体中文** · [English](README.md)", zh)
-        self.assertIn("[English README](README.md)", (root / "README.en.md").read_text())
-        for lang, home in (("en", "README.md"), ("zh", "README.zh.md")):
+        en = (root / "README.en.md").read_text()
+        zh = (root / "README.md").read_text()
+        self.assertIn("[简体中文](README.md) · **English**", en)
+        self.assertIn("**简体中文** · [English](README.en.md)", zh)
+        self.assertIn("[简体中文](README.md)", (root / "README.zh.md").read_text())
+        for lang, home in (("en", "README.en.md"), ("zh", "README.md")):
             for page in ("catalog.md", "playbooks.md", "tools/models.md"):
                 body = (root / "docs" / lang / page).read_text()
                 prefix = "../../../" if page.startswith("tools/") else "../../"
