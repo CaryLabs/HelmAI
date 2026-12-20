@@ -25,16 +25,16 @@ Full directory: [简体中文](docs/zh/catalog.md) · [English](docs/en/catalog.
 
 | I need to… | Go to |
 | --- | --- |
-| Choose a model or a way to access models | [AI Models, Hubs, and Gateways](docs/en/catalog.md#models) |
-| Validate an English-language search term | [Research and competitors](docs/en/catalog.md#research) |
-| Build a landing page, localize a product, or connect a model | [Building and models](docs/en/catalog.md#build) |
-| Register a domain or separate staging from production | [Domains and deployment](docs/en/catalog.md#deploy) |
-| Test checkout or compare merchant-of-record options | [Payments and tax](docs/en/catalog.md#payments) |
-| Get indexed and launch in public | [Search indexing and launch](docs/en/catalog.md#launch) |
-| Find the drop-off between page views, exports, and purchases | [Analytics and feedback](docs/en/catalog.md#analytics) |
-| Compare model quality, cost, and transactional email | [AI operations](docs/en/catalog.md#ai-ops) |
-| Build a Chrome or Firefox extension | [Browser extensions](docs/en/catalog.md#extensions) |
-| Turn Markdown into a directory site or record a demo | [Documentation and launch assets](docs/en/catalog.md#docs-assets) |
+| Choose a model or a way to access models | [AI Models, Hubs, and Gateways](docs/en/tools/models.md) |
+| Validate an English-language search term | [Research and competitors](docs/en/tools/research.md) |
+| Build a landing page, localize a product, or connect a model | [Building and models](docs/en/tools/build.md) |
+| Register a domain or separate staging from production | [Domains and deployment](docs/en/tools/deploy.md) |
+| Test checkout or compare merchant-of-record options | [Payments and tax](docs/en/tools/payments.md) |
+| Get indexed and launch in public | [Search indexing and launch](docs/en/tools/launch.md) |
+| Find the drop-off between page views, exports, and purchases | [Analytics and feedback](docs/en/tools/analytics.md) |
+| Compare model quality, cost, and transactional email | [AI operations](docs/en/tools/ai-ops.md) |
+| Build a Chrome or Firefox extension | [Browser extensions](docs/en/tools/extensions.md) |
+| Turn Markdown into a directory site or record a demo | [Documentation and launch assets](docs/en/tools/docs-assets.md) |
 | Follow a practical sequence rather than browse a list | [Four playbooks](docs/en/playbooks.md#playbooks) |
 
 ## Contributing

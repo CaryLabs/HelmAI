@@ -5,12 +5,13 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("zh", "en")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 THREADKEEP = re.compile(r"(?i)(?:^|\.)threadkp\.com\Z")
+GENERATED = "<!-- Generated from catalog/*.json; do not edit this page directly. -->"
 ATX_ID = re.compile(r'<a (?:id|name)="([^"]+)"></a>')
 
 
@@ -149,42 +150,58 @@ def icon(layer, prefix):
     return f'<img src="{prefix}assets/icons/{layer["id"]}.svg" width="24" height="24" alt="">'
 
 
-def render(records, lang, layers=None):
+def languages(lang, other_path):
+    if lang == "en":
+        return f"[简体中文]({other_path}) · **English**"
+    return f"**简体中文** · [English]({other_path})"
+
+
+def render_index(records, lang, layers):
     en = lang == "en"
-    switch = "[简体中文](../zh/catalog.md) · **English**" if en else "**简体中文** · [English](../en/catalog.md)"
+    other = "zh" if en else "en"
+    switch = languages(lang, f"../{other}/catalog.md")
     home = "../../README.en.md" if en else "../../README.md"
     name = "# Tool Directory" if en else "# 工具目录"
     count = sum(len(c["tools"]) for _, c in records)
     number = f"{count} tools in {len(records)} categories." if en else f"共 {len(records)} 个分类，{count} 个工具。"
-    cols = "| Tool | Use it for | Watch for |" if en else "| 工具 | 适合做什么 | 使用边界 |"
-    generated = "Generated from catalog/*.json; do not edit this page directly."
-    out = [f"<!-- {generated} -->", "", name, "", f"{switch} · [HelmAI]({home})", "", number, ""]
+    out = [GENERATED, "", name, "", f"{switch} · [HelmAI]({home})", "", number, ""]
     lookup = dict(records)
+    out.extend(f'- [{layer["title"][lang]}](#{layer["id"]})' for layer in layers)
+    for layer in layers:
+        out.extend(["", f'<a name="{layer["id"]}"></a>',
+                    f'## {icon(layer, "../../")} {layer["title"][lang]}',
+                    "", layer["description"][lang], ""])
+        for slug in layer["categories"]:
+            c = lookup[slug]
+            n = len(c["tools"])
+            suffix = f'{n} tool' + ('' if n == 1 else 's') if en else f'{n} 个工具'
+            # Keep legacy catalog.md#category URLs useful after splitting out the tables.
+            out.append(f'- <a name="{slug}"></a>[{c["title"][lang]}](tools/{slug}.md) · {suffix}')
+    return "\n".join(out) + "\n"
 
-    def category(slug, level):
-        c = lookup[slug]
-        out.extend(["", f'<a name="{slug}"></a>', f"{level} {c['title'][lang]}", "", cols, "| --- | --- | --- |"])
-        for item in c["tools"]:
-            t = item[lang]
-            note = f" {t['note']}" if t.get("note") else ""
-            out.append(f"| [{t['name']}]({item['url']}){note} | {t['use']} | {t['limits']} |")
-        if "notes" in c:
-            out.extend(["", c["notes"][lang]])
 
-    if layers is None:
-        out.extend(f"- [{c['title'][lang]}](#{slug})" for slug, c in records)
-        for slug, _ in records:
-            category(slug, "##")
-    else:
-        for layer in layers:
-            out.append(f'- [{layer["title"][lang]}](#{layer["id"]})')
-            out.extend(f'  - [{lookup[slug]["title"][lang]}](#{slug})' for slug in layer["categories"])
-        for layer in layers:
-            out.extend(["", f'<a name="{layer["id"]}"></a>',
-                        f'## {icon(layer, "../../")} {layer["title"][lang]}',
-                        "", layer["description"][lang]])
-            for slug in layer["categories"]:
-                category(slug, "###")
+def render_category(slug, records, lang, layer):
+    lookup = dict(records)
+    cat = lookup[slug]
+    en = lang == "en"
+    home = "../../../README.en.md" if en else "../../../README.md"
+    other = "zh" if en else "en"
+    switch = languages(lang, f"../../{other}/tools/{slug}.md")
+    directory = "Tool directory" if en else "工具目录"
+    cols = "| Tool | Use it for | Watch for |" if en else "| 工具 | 适合做什么 | 使用边界 |"
+    out = [GENERATED, "", f'# {icon(layer, "../../../")} {cat["title"][lang]}', "",
+           f'[HelmAI]({home}) / [{directory}](../catalog.md) / [{layer["title"][lang]}](../catalog.md#{layer["id"]})', "",
+           switch, "", cols, "| --- | --- | --- |"]
+    for item in cat["tools"]:
+        t = item[lang]
+        note = f" {t['note']}" if t.get("note") else ""
+        out.append(f"| [{t['name']}]({item['url']}){note} | {t['use']} | {t['limits']} |")
+    if "notes" in cat:
+        out.extend(["", cat["notes"][lang]])
+    siblings = [s for s in layer["categories"] if s != slug]
+    if siblings:
+        out.extend(["", "## In this layer" if en else "## 同层分类", ""])
+        out.extend(f'- [{lookup[s]["title"][lang]}]({s}.md)' for s in siblings)
     return "\n".join(out) + "\n"
 
 
@@ -202,17 +219,32 @@ def readme_with_layers(path, lang, layers):
     return text[:text.index(start)] + "\n".join(rows) + text[text.index(end) + len(end):]
 
 
-def verify_section_links(root, generated, homepages):
+def verify_local_links(root, pages):
+    root = root.resolve()
+    content = {path.resolve(): body for path, body in pages.items()}
+    for source, body in content.items():
+        found = re.findall(r'\]\(([^\s)]+)\)|<img[^>]+src="([^"]+)"', body)
+        for pair in found:
+            href = next(iter(filter(None, pair)))
+            u = urlsplit(href)
+            if u.scheme or u.netloc:
+                continue
+            dest = (source.parent / unquote(u.path)).resolve() if u.path else source
+            if not dest.is_relative_to(root) or (dest not in content and not dest.exists()):
+                fail(source.relative_to(root), f"missing local link {href}")
+            if u.fragment and dest.suffix == ".md":
+                target = content[dest] if dest in content else dest.read_text(encoding="utf-8")
+                if unquote(u.fragment) not in ATX_ID.findall(target):
+                    fail(source.relative_to(root), f"unknown local anchor {href}")
+
+
+def verify_orphans(root, generated):
     for lang in LANGUAGES:
-        directory = root / "docs" / lang
-        readme = root / ("README.md" if lang == "zh" else "README.en.md")
-        text = homepages[lang]
-        # The two homepages link to custom anchors. Verify them without needing GitHub or a network request.
-        paths = {f"docs/{lang}/catalog.md": generated[lang],
-                 f"docs/{lang}/playbooks.md": (directory / "playbooks.md").read_text(encoding="utf-8")}
-        for dest, anchor in re.findall(r"\]\((docs/[^)#]+\.md)#([^)]*)\)", text):
-            if dest not in paths or anchor not in ATX_ID.findall(paths[dest]):
-                fail(readme.name, f"unknown local section {dest}#{anchor}")
+        for path in (root / "docs" / lang / "tools").glob("*.md"):
+            if path not in generated:
+                fail(path.relative_to(root), "not generated by any catalog category; move or remove this page explicitly")
+            if not path.read_text(encoding="utf-8").startswith(GENERATED):
+                fail(path.relative_to(root), "refusing to replace a hand-written category page")
 
 
 def verify_case_link_policy(root, generated):
@@ -231,16 +263,21 @@ def main():
     try:
         records = load_catalog(ROOT / "catalog")
         layers = load_layers(ROOT, records)
-        outputs = {lang: render(records, lang, layers) for lang in LANGUAGES}
-        verify_case_link_policy(ROOT, outputs)
-        pages = [(ROOT / "docs" / lang / "catalog.md", body) for lang, body in outputs.items()]
-        homes = {}
+        generated = {}
+        pages = {}
         for lang in LANGUAGES:
+            loc = ROOT / "docs" / lang
+            generated[loc / "catalog.md"] = render_index(records, lang, layers)
+            for layer in layers:
+                for slug in layer["categories"]:
+                    generated[loc / "tools" / f"{slug}.md"] = render_category(slug, records, lang, layer)
             home = ROOT / ("README.md" if lang == "zh" else "README.en.md")
-            homes[lang] = readme_with_layers(home, lang, layers)
-            pages.append((home, homes[lang]))
-        verify_section_links(ROOT, outputs, homes)
-        for path, body in pages:
+            pages[home] = readme_with_layers(home, lang, layers)
+        verify_case_link_policy(ROOT, generated)
+        verify_orphans(ROOT, generated)
+        pages.update(generated)
+        verify_local_links(ROOT, pages)
+        for path, body in pages.items():
             if args.check:
                 if not path.is_file() or path.read_text(encoding="utf-8") != body:
                     fail(path.relative_to(ROOT), "out of date; run python3 scripts/catalog.py")

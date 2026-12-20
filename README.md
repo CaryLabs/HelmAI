@@ -31,16 +31,16 @@
 
 | 我需要… | 去哪里 |
 | --- | --- |
-| 选模型、模型仓库或统一接入渠道 | [AI 模型、模型仓库与网关](docs/zh/catalog.md#models) |
-| 验证某个英文关键词是不是有人搜 | [需求与竞品](docs/zh/catalog.md#research) |
-| 做落地页、补多语言，或给产品接入模型 | [建站与模型](docs/zh/catalog.md#build) |
-| 买域名，把预览和生产环境分开 | [域名与部署](docs/zh/catalog.md#deploy) |
-| 用测试卡走通付款，弄清谁处理间接税 | [支付与税务](docs/zh/catalog.md#payments) |
-| 提交给搜索引擎，或第一次对外发布 | [收录与发布](docs/zh/catalog.md#launch) |
-| 区分浏览量、成功使用与真实付款 | [分析与反馈](docs/zh/catalog.md#analytics) |
-| 对比模型效果、每次成功成本与通知送达 | [AI 评测、成本与通知](docs/zh/catalog.md#ai-ops) |
-| 做 Chrome / Firefox 扩展 | [浏览器扩展](docs/zh/catalog.md#extensions) |
-| 把 Markdown 变成独立目录站，或录制产品演示 | [文档、目录站与演示素材](docs/zh/catalog.md#docs-assets) |
+| 选模型、模型仓库或统一接入渠道 | [AI 模型、模型仓库与网关](docs/zh/tools/models.md) |
+| 验证某个英文关键词是不是有人搜 | [需求与竞品](docs/zh/tools/research.md) |
+| 做落地页、补多语言，或给产品接入模型 | [建站与模型](docs/zh/tools/build.md) |
+| 买域名，把预览和生产环境分开 | [域名与部署](docs/zh/tools/deploy.md) |
+| 用测试卡走通付款，弄清谁处理间接税 | [支付与税务](docs/zh/tools/payments.md) |
+| 提交给搜索引擎，或第一次对外发布 | [收录与发布](docs/zh/tools/launch.md) |
+| 区分浏览量、成功使用与真实付款 | [分析与反馈](docs/zh/tools/analytics.md) |
+| 对比模型效果、每次成功成本与通知送达 | [AI 评测、成本与通知](docs/zh/tools/ai-ops.md) |
+| 做 Chrome / Firefox 扩展 | [浏览器扩展](docs/zh/tools/extensions.md) |
+| 把 Markdown 变成独立目录站，或录制产品演示 | [文档、目录站与演示素材](docs/zh/tools/docs-assets.md) |
 | 想直接照着做一次 | [四条实战流程](docs/zh/playbooks.md#playbooks) |
 
 ## 参与贡献

@@ -33,23 +33,59 @@ class CatalogTests(unittest.TestCase):
         )
 
     def test_same_source_renders_both_languages(self):
-        self.write()
-        rows = catalog.load_catalog(self.directory)
-        zh, en = [catalog.render(rows, lang) for lang in ("zh", "en")]
+        root = self.directory
+        (root / "catalog").mkdir()
+        (root / "catalog/example.json").write_text(json.dumps(self.payload))
+        self.write_layers(root, ["example"])
+        rows = catalog.load_catalog(root / "catalog")
+        layer, = catalog.load_layers(root, rows)
+        zh, en = [catalog.render_category("example", rows, lang, layer) for lang in catalog.LANGUAGES]
         self.assertIn("[示例](https://example.com/tool)", zh)
         self.assertIn("[Example](https://example.com/tool)", en)
-        self.assertIn('<a name="example"></a>', zh)
-        self.assertIn('<a name="example"></a>', en)
+        self.assertIn("(../../en/tools/example.md)", zh)
+        self.assertIn("(../../zh/tools/example.md)", en)
+        self.assertIn("(../catalog.md#foundation)", en)
 
     def test_add_category_without_generator_changes(self):
-        self.write()
+        root = self.directory
+        data_dir = root / "catalog"
+        data_dir.mkdir()
+        (data_dir / "example.json").write_text(json.dumps(self.payload))
         second = copy.deepcopy(self.payload)
         second["order"] = 2
         second["tools"][0]["url"] = "https://example.com/other"
-        self.write(second, "new-category")
-        output = catalog.render(catalog.load_catalog(self.directory), "en")
+        (data_dir / "new-category.json").write_text(json.dumps(second))
+        self.write_layers(root, ["example", "new-category"])
+        rows = catalog.load_catalog(data_dir)
+        layers = catalog.load_layers(root, rows)
+        output = catalog.render_index(rows, "en", layers)
         self.assertIn("2 tools in 2 categories.", output)
         self.assertIn('<a name="new-category"></a>', output)
+        self.assertIn("(tools/new-category.md)", output)
+        self.assertNotIn("https://example.com/other", output)
+
+    def test_link_validation_rejects_missing_pages_and_anchors(self):
+        root = self.directory
+        index = root / "catalog.md"
+        category = root / "tools/model.md"
+        with self.assertRaisesRegex(ValueError, "missing local link"):
+            catalog.verify_local_links(root, {index:"[Models](tools/model.md)"})
+        with self.assertRaisesRegex(ValueError, "unknown local anchor"):
+            catalog.verify_local_links(root, {index:'<a name="foundation"></a>',
+                                              category:"[Models](../catalog.md#other)"})
+        catalog.verify_local_links(root, {index:'<a name="foundation"></a>',
+                                          category:"[Models](../catalog.md#foundation)"})
+
+    def test_orphan_check_reports_but_does_not_delete_manual_files(self):
+        root = self.directory
+        path = root / "docs/zh/tools/old.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("hand-written file")
+        with self.assertRaisesRegex(ValueError, "move or remove this page explicitly"):
+            catalog.verify_orphans(root, {})
+        with self.assertRaisesRegex(ValueError, "refusing to replace"):
+            catalog.verify_orphans(root, {path: "new content"})
+        self.assertEqual(path.read_text(), "hand-written file")
 
     def test_reject_missing_translation(self):
         self.payload["tools"][0]["en"]["limits"] = ""
@@ -96,6 +132,8 @@ class CatalogTests(unittest.TestCase):
             (root / "docs" / lang / "playbooks.md").write_text("# Playbooks")
         with patch.object(catalog, "ROOT", root), patch("sys.argv", ["catalog.py"]), redirect_stdout(io.StringIO()):
             self.assertEqual(catalog.main(), 0)
+        category = root / "docs/zh/tools/example.md"
+        self.assertTrue(category.is_file())
         stale = root / "docs/zh/catalog.md"
         stale.write_text("stale")
         with patch.object(catalog, "ROOT", root), patch("sys.argv", ["catalog.py", "--check"]), redirect_stderr(io.StringIO()) as errors:
