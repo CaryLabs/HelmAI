@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/delivery.svg" width="24" height="24" alt=""> 浏览器扩展
+# <img src="../../../assets/icons/categories/extensions.svg" width="28" height="28" alt=""> 浏览器扩展
 
 [HelmAI](../../../README.md) / [工具目录](../catalog.md) / [产品构建与交付](../catalog.md#delivery)
 

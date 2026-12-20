@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/delivery.svg" width="24" height="24" alt=""> Building and models
+# <img src="../../../assets/icons/categories/build.svg" width="28" height="28" alt=""> Building and models
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
 

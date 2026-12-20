@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/foundation.svg" width="24" height="24" alt=""> AI Models, Hubs, and Gateways
+# <img src="../../../assets/icons/categories/models.svg" width="28" height="28" alt=""> AI Models, Hubs, and Gateways
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Model Foundations](../catalog.md#foundation)
 

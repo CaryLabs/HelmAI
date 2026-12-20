@@ -150,13 +150,20 @@ def icon(layer, prefix):
     return f'<img src="{prefix}assets/icons/{layer["id"]}.svg" width="24" height="24" alt="">'
 
 
+def category_icon(slug, layer, prefix, *, root=ROOT, size=20):
+    asset = f"assets/icons/categories/{slug}.svg"
+    if not (root / asset).is_file():
+        asset = f"assets/icons/{layer['id']}.svg"
+    return f'<img src="{prefix}{asset}" width="{size}" height="{size}" alt="">'
+
+
 def languages(lang, other_path):
     if lang == "en":
         return f"[简体中文]({other_path}) · **English**"
     return f"**简体中文** · [English]({other_path})"
 
 
-def render_index(records, lang, layers):
+def render_index(records, lang, layers, *, root=ROOT):
     en = lang == "en"
     other = "zh" if en else "en"
     switch = languages(lang, f"../{other}/catalog.md")
@@ -176,11 +183,11 @@ def render_index(records, lang, layers):
             n = len(c["tools"])
             suffix = f'{n} tool' + ('' if n == 1 else 's') if en else f'{n} 个工具'
             # Keep legacy catalog.md#category URLs useful after splitting out the tables.
-            out.append(f'- <a name="{slug}"></a>[{c["title"][lang]}](tools/{slug}.md) · {suffix}')
+            out.append(f'- <a name="{slug}"></a>{category_icon(slug, layer, "../../", root=root)} [{c["title"][lang]}](tools/{slug}.md) · {suffix}')
     return "\n".join(out) + "\n"
 
 
-def render_category(slug, records, lang, layer):
+def render_category(slug, records, lang, layer, *, root=ROOT):
     lookup = dict(records)
     cat = lookup[slug]
     en = lang == "en"
@@ -189,7 +196,7 @@ def render_category(slug, records, lang, layer):
     switch = languages(lang, f"../../{other}/tools/{slug}.md")
     directory = "Tool directory" if en else "工具目录"
     cols = "| Tool | Use it for | Watch for |" if en else "| 工具 | 适合做什么 | 使用边界 |"
-    out = [GENERATED, "", f'# {icon(layer, "../../../")} {cat["title"][lang]}', "",
+    out = [GENERATED, "", f'# {category_icon(slug, layer, "../../../", root=root, size=28)} {cat["title"][lang]}', "",
            f'[HelmAI]({home}) / [{directory}](../catalog.md) / [{layer["title"][lang]}](../catalog.md#{layer["id"]})', "",
            switch, "", cols, "| --- | --- | --- |"]
     for item in cat["tools"]:
@@ -267,10 +274,10 @@ def main():
         pages = {}
         for lang in LANGUAGES:
             loc = ROOT / "docs" / lang
-            generated[loc / "catalog.md"] = render_index(records, lang, layers)
+            generated[loc / "catalog.md"] = render_index(records, lang, layers, root=ROOT)
             for layer in layers:
                 for slug in layer["categories"]:
-                    generated[loc / "tools" / f"{slug}.md"] = render_category(slug, records, lang, layer)
+                    generated[loc / "tools" / f"{slug}.md"] = render_category(slug, records, lang, layer, root=ROOT)
             home = ROOT / ("README.md" if lang == "zh" else "README.en.md")
             pages[home] = readme_with_layers(home, lang, layers)
         verify_case_link_policy(ROOT, generated)

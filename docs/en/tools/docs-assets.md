@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/launch-layer.svg" width="24" height="24" alt=""> Documentation and launch assets
+# <img src="../../../assets/icons/categories/docs-assets.svg" width="28" height="28" alt=""> Documentation and launch assets
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Launch and Monetize](../catalog.md#launch-layer)
 

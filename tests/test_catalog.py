@@ -180,6 +180,24 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(image.tag, "{http://www.w3.org/2000/svg}svg")
             self.assertEqual(image.get("viewBox"), "0 0 28 28")
 
+    def test_category_icons_resolve_and_can_fall_back(self):
+        layer = {"id": "foundation"}
+        self.assertIn('assets/icons/foundation.svg', catalog.category_icon(
+            "hypothetical-category", layer, "", root=self.directory
+        ))
+        root = catalog.ROOT
+        records = catalog.load_catalog(root / "catalog")
+        for layer in catalog.load_layers(root, records):
+            for slug in layer["categories"]:
+                asset = root / "assets/icons/categories" / f"{slug}.svg"
+                svg = ElementTree.parse(asset).getroot()
+                self.assertEqual(svg.get("viewBox"), "0 0 28 28")
+                rel = f"assets/icons/categories/{slug}.svg"
+                self.assertIn(rel, catalog.category_icon(slug, layer, "", root=root))
+                for lang in catalog.LANGUAGES:
+                    body = (root / "docs" / lang / "tools" / f"{slug}.md").read_text()
+                    self.assertIn("../../../" + rel, body)
+
     def test_repository_check(self):
         run = subprocess.run(["python3", str(catalog.ROOT/"scripts/catalog.py"),"--check"],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stderr)

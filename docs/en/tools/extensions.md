@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/delivery.svg" width="24" height="24" alt=""> Browser extensions
+# <img src="../../../assets/icons/categories/extensions.svg" width="28" height="28" alt=""> Browser extensions
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
 

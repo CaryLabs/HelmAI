@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/foundation.svg" width="24" height="24" alt=""> AI 模型、模型仓库与网关
+# <img src="../../../assets/icons/categories/models.svg" width="28" height="28" alt=""> AI 模型、模型仓库与网关
 
 [HelmAI](../../../README.md) / [工具目录](../catalog.md) / [模型基础](../catalog.md#foundation)
 

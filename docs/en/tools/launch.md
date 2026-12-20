@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/launch-layer.svg" width="24" height="24" alt=""> Search indexing and launch
+# <img src="../../../assets/icons/categories/launch.svg" width="28" height="28" alt=""> Search indexing and launch
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Launch and Monetize](../catalog.md#launch-layer)
 

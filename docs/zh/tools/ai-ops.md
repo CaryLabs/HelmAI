@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/delivery.svg" width="24" height="24" alt=""> AI 评测、成本与通知
+# <img src="../../../assets/icons/categories/ai-ops.svg" width="28" height="28" alt=""> AI 评测、成本与通知
 
 [HelmAI](../../../README.md) / [工具目录](../catalog.md) / [产品构建与交付](../catalog.md#delivery)
 

@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/growth.svg" width="24" height="24" alt=""> 分析与反馈
+# <img src="../../../assets/icons/categories/analytics.svg" width="28" height="28" alt=""> 分析与反馈
 
 [HelmAI](../../../README.md) / [工具目录](../catalog.md) / [需求验证与增长](../catalog.md#growth)
 

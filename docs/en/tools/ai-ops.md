@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/delivery.svg" width="24" height="24" alt=""> AI operations
+# <img src="../../../assets/icons/categories/ai-ops.svg" width="28" height="28" alt=""> AI operations
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
 

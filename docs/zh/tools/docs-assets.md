@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/launch-layer.svg" width="24" height="24" alt=""> Markdown 文档、目录站与演示素材
+# <img src="../../../assets/icons/categories/docs-assets.svg" width="28" height="28" alt=""> Markdown 文档、目录站与演示素材
 
 [HelmAI](../../../README.md) / [工具目录](../catalog.md) / [发布与商业化](../catalog.md#launch-layer)
 

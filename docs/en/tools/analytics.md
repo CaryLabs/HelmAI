@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/growth.svg" width="24" height="24" alt=""> Analytics and feedback
+# <img src="../../../assets/icons/categories/analytics.svg" width="28" height="28" alt=""> Analytics and feedback
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Research and Growth](../catalog.md#growth)
 
