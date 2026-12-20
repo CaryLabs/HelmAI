@@ -2,7 +2,7 @@
 
 # AI Models, Hubs, and Gateways
 
-[HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Model Foundations](../catalog.md#foundation)
+[HelmAI](../../../README.md) / [Tool directory](../catalog.md) / [Model Foundations](../catalog.md#foundation)
 
 [简体中文](../../zh/tools/models.md) · **English**
 

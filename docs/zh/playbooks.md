@@ -1,6 +1,6 @@
 # 出海实战手册
 
-[简体中文](../zh/playbooks.md) · [English](../en/playbooks.md) · [HelmAI](../../README.md)
+[简体中文](../zh/playbooks.md) · [English](../en/playbooks.md) · [HelmAI](../../README.zh.md)
 
 ## 不知道选哪个？先看这张表
 

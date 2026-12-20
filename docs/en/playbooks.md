@@ -1,6 +1,6 @@
 # Launch Playbooks
 
-[简体中文](../zh/playbooks.md) · [English](../en/playbooks.md) · [HelmAI](../../README.en.md)
+[简体中文](../zh/playbooks.md) · [English](../en/playbooks.md) · [HelmAI](../../README.md)
 
 ## Choose a stack by product type
 

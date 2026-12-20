@@ -2,7 +2,7 @@
 
 # 工具目录
 
-**简体中文** · [English](../en/catalog.md) · [HelmAI](../../README.md)
+**简体中文** · [English](../en/catalog.md) · [HelmAI](../../README.zh.md)
 
 共 10 个分类，44 个工具。
 
