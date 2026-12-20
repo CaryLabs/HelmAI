@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-A directory for indie developers and small teams launching AI products globally. Each entry describes when to use the tool, its limits, and where to find it.
+Picked a model? You still need somewhere to deploy, a way to take payments, and a reason to think people will use what you built. This is a directory for indie developers and small teams launching AI products abroad. Pick the job in front of you and check the options.
 
 **[Full directory](docs/en/catalog.md)** · [Playbooks](docs/en/playbooks.md#playbooks)
 
@@ -25,36 +25,36 @@ A directory for indie developers and small teams launching AI products globally.
 
 <!-- layers:end -->
 
-## Start with your next decision
+## What are you trying to do?
 
 | I need to… | Go to |
 | --- | --- |
 | Choose a model or a way to access models | [AI Models, Hubs, and Gateways](docs/en/tools/models.md) |
-| Validate an English-language search term | [Research and competitors](docs/en/tools/research.md) |
+| See if people in the U.S. search for this | [Research and competitors](docs/en/tools/research.md) |
 | Build a landing page, localize a product, or connect a model | [Building and models](docs/en/tools/build.md) |
 | Register a domain or separate staging from production | [Domains and deployment](docs/en/tools/deploy.md) |
-| Test checkout or compare merchant-of-record options | [Payments and tax](docs/en/tools/payments.md) |
+| Run a test payment or see who handles sales tax and VAT | [Payments and tax](docs/en/tools/payments.md) |
 | Get indexed and launch in public | [Search indexing and launch](docs/en/tools/launch.md) |
-| Find the drop-off between page views, exports, and purchases | [Analytics and feedback](docs/en/tools/analytics.md) |
-| Compare model quality, cost, and transactional email | [AI operations](docs/en/tools/ai-ops.md) |
+| Find out where users stop: before trying, exporting, or paying | [Analytics and feedback](docs/en/tools/analytics.md) |
+| Run the same examples through two models and compare cost | [AI operations](docs/en/tools/ai-ops.md) |
 | Build a Chrome or Firefox extension | [Browser extensions](docs/en/tools/extensions.md) |
 | Turn Markdown into a directory site or record a demo | [Documentation and launch assets](docs/en/tools/docs-assets.md) |
-| Follow a practical sequence rather than browse a list | [Four playbooks](docs/en/playbooks.md#playbooks) |
+| Work through an example | [Four playbooks](docs/en/playbooks.md#playbooks) |
 
 ## Contributing
 
-Edit one category JSON file, generate and check the catalogs, then open a PR. See the [contribution guide](CONTRIBUTING.md).
+Found a broken link or a tool worth adding? Open a PR. The [contribution guide](CONTRIBUTING.md) shows what to edit and how to check it.
 
 ## Project Case Studies
 
-[Read the project case studies](docs/en/playbooks.md#project-case-studies).
+[See the project examples](docs/en/playbooks.md#project-case-studies).
 
 ## References
 
-- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools) inspired the category navigation and visual cues. Product icons appear next to tool names.
-- [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools) informed the coverage of indie development tools. Entries here link to their own official sources rather than inheriting its pricing, eligibility, or sponsor choices.
-- [Awesome](https://github.com/sindresorhus/awesome) and [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) informed the directory structure and editorial format.
-- [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup) informed the distinction between listing candidates and actual submission.
+- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools) gave us the idea for the icon collage.
+- [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools) was a starting point for the framework, login, and hosting categories.
+- [Awesome](https://github.com/sindresorhus/awesome) and [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) show how to keep a long list readable.
+- [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup) is a useful place to look for launch sites.
 
 ## License
 

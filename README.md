@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-给独立开发者和小团队的 AI 产品出海工具目录。每个条目列出适用场景、限制与官方入口。
+想把一个 AI 小工具上线，选好模型只是第一步。还得找地方部署、接支付，看看有没有人搜。这里把这些工具按用途放在一起，点进去就能看怎么选、要留意什么。
 
 **[完整目录](docs/zh/catalog.md)** · [实战手册](docs/zh/playbooks.md#playbooks)
 
@@ -25,35 +25,35 @@
 
 <!-- layers:end -->
 
-## 从当前任务开始
+## 你现在卡在哪一步？
 
 | 我需要… | 去哪里 |
 | --- | --- |
-| 选模型、模型仓库或统一接入渠道 | [AI 模型、模型仓库与网关](docs/zh/tools/models.md) |
-| 验证某个英文关键词是不是有人搜 | [需求与竞品](docs/zh/tools/research.md) |
-| 做落地页、补多语言，或给产品接入模型 | [建站与模型](docs/zh/tools/build.md) |
+| 选模型，或者想用一个接口试几个模型 | [AI 模型、模型仓库与网关](docs/zh/tools/models.md) |
+| 看看这个词在美国有没有人搜 | [需求与竞品](docs/zh/tools/research.md) |
+| 搭个页面、加英文版，或接模型 | [建站与模型](docs/zh/tools/build.md) |
 | 买域名，把预览和生产环境分开 | [域名与部署](docs/zh/tools/deploy.md) |
-| 用测试卡走通付款，弄清谁处理间接税 | [支付与税务](docs/zh/tools/payments.md) |
+| 用测试卡付一笔，弄清谁处理销售税或增值税 | [支付与税务](docs/zh/tools/payments.md) |
 | 提交给搜索引擎，或第一次对外发布 | [收录与发布](docs/zh/tools/launch.md) |
-| 区分浏览量、成功使用与真实付款 | [分析与反馈](docs/zh/tools/analytics.md) |
-| 对比模型效果、每次成功成本与通知送达 | [AI 评测、成本与通知](docs/zh/tools/ai-ops.md) |
+| 看看用户是没开始用、没导出，还是没付款 | [分析与反馈](docs/zh/tools/analytics.md) |
+| 拿同一批样本试几个模型，算算哪家更划算 | [AI 评测、成本与通知](docs/zh/tools/ai-ops.md) |
 | 做 Chrome / Firefox 扩展 | [浏览器扩展](docs/zh/tools/extensions.md) |
 | 把 Markdown 变成独立目录站，或录制产品演示 | [文档、目录站与演示素材](docs/zh/tools/docs-assets.md) |
-| 想直接照着做一次 | [四条实战流程](docs/zh/playbooks.md#playbooks) |
+| 想找个例子照着做 | [四条实战流程](docs/zh/playbooks.md#playbooks) |
 
 ## 参与贡献
 
-新增或更正条目时，编辑一份分类 JSON，运行生成与校验，再提交 PR。[查看贡献指南](CONTRIBUTING.md)。
+链接失效了，或者有个工具值得补？欢迎提 PR。[贡献指南](CONTRIBUTING.md)里有改哪些文件、怎么核对。
 
 ## 参考的开源目录
 
-- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools)：参考其类别导航与图标辨识度；工具名旁展示对应产品的图标。
-- [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools)：参考独立开发者常用的框架、登录、托管、扩展、文档和录屏分类。新增条目指向各自官方入口；不沿用原清单的免费额度、地区可用性或赞助排序。这里另外保留面向 AI 产品的需求验证、模型评测和交付验收流程。
-- [Awesome](https://github.com/sindresorhus/awesome)：参考短描述、主题分类与清单维护规则。
-- [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted)：参考类别导航和条目元信息，不挪用其清单内容。
-- [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup)：参考按实际决策条件筛选，而不是把链接全部堆在一页。
+- [Somi AI Awesome AI Tools](https://github.com/Somi-AI/awesome-ai-tools)：首页的产品图标拼图参考了这个项目。
+- [indie-hacker-tools](https://github.com/weijunext/indie-hacker-tools)：建站、登录、托管、浏览器扩展这些分类参考了这份清单。
+- [Awesome](https://github.com/sindresorhus/awesome)：参考它怎么用一句话说明每个条目。
+- [Awesome Selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted)：参考它怎么整理大目录。
+- [Where to Submit Your Startup](https://github.com/mmmmingos/where-to-submit-your-startup)：找发布渠道时，可以从这份清单开始。
 
-_目录更新：2026-12-21，参考 indie-hacker-tools 补齐独立开发者技术栈。文档不是税务或法律建议；支付和数据合规看各服务的最新官方说明。_
+_付款费率、支持地区和数据规则可能会变，使用前以官方说明为准。_
 
 ## 许可证
 

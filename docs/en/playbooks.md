@@ -64,8 +64,8 @@ Start with four events: `tool_started`, `result_succeeded`, `export_completed`, 
 <a name="project-case-studies"></a>
 ## Project Case Studies
 
-### Threadkeep: Turn Handwritten Notes and Scanned PDFs into Editable Text
+### Threadkeep: Scan three pages, export two
 
-[Threadkeep](https://threadkp.com/) converts handwritten notes, old letters, and scanned PDFs into editable text. Select the pages you need, compare flagged words against the original handwriting, then export to **Word or TXT**.
+Say you scan three notebook pages but only need the first and last in Word. In [Threadkeep](https://threadkp.com/), select pages 1 and 3. If a word is flagged, compare it with the scan before exporting. You can save the text as a Word file or plain text.
 
-**Try this acceptance test:** Use a synthetic three-page handwritten PDF and select only pages 1 and 3. Export to Word. Check that the selected pages appear in the expected order, page 2 is absent, and flagged words can be reviewed against the original. Track transcription errors, correction time, and processing cost per page.
+To test it yourself, write a different sentence on each page of a sample PDF. Export to Word, then check that the first sentence comes before the last and the middle one is missing. If you’re comparing OCR tools, count what each one gets wrong and time how long it takes to fix the text. When you have the billing data, note the cost per page too.
