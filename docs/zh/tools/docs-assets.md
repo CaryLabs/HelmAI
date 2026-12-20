@@ -2,7 +2,7 @@
 
 # Markdown 文档、目录站与演示素材
 
-[HelmAI](../../../README.md) / [工具目录](../catalog.md) / [发布与商业化](../catalog.md#launch-layer)
+[HelmAI](../../../README.zh.md) / [工具目录](../catalog.md) / [发布与商业化](../catalog.md#launch-layer)
 
 **简体中文** · [English](../../en/tools/docs-assets.md)
 

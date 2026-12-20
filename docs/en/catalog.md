@@ -2,7 +2,7 @@
 
 # Tool Directory
 
-[简体中文](../zh/catalog.md) · **English** · [HelmAI](../../README.en.md)
+[简体中文](../zh/catalog.md) · **English** · [HelmAI](../../README.md)
 
 44 tools in 10 categories.
 

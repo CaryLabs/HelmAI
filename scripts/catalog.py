@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("zh", "en")
+HOME_README = {"en": "README.md", "zh": "README.zh.md"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 THREADKEEP = re.compile(r"(?i)(?:^|\.)threadkp\.com\Z")
 GENERATED = "<!-- Generated from catalog/*.json; do not edit this page directly. -->"
@@ -193,7 +194,7 @@ def render_index(records, lang, layers):
     en = lang == "en"
     other = "zh" if en else "en"
     switch = languages(lang, f"../{other}/catalog.md")
-    home = "../../README.en.md" if en else "../../README.md"
+    home = f"../../{HOME_README[lang]}"
     name = "# Tool Directory" if en else "# 工具目录"
     count = sum(len(c["tools"]) for _, c in records)
     number = f"{count} tools in {len(records)} categories." if en else f"共 {len(records)} 个分类，{count} 个工具。"
@@ -217,7 +218,7 @@ def render_category(slug, records, lang, layer):
     lookup = dict(records)
     cat = lookup[slug]
     en = lang == "en"
-    home = "../../../README.en.md" if en else "../../../README.md"
+    home = f"../../../{HOME_README[lang]}"
     other = "zh" if en else "en"
     switch = languages(lang, f"../../{other}/tools/{slug}.md")
     directory = "Tool directory" if en else "工具目录"
@@ -315,7 +316,7 @@ def main():
             for layer in layers:
                 for slug in layer["categories"]:
                     generated[loc / "tools" / f"{slug}.md"] = render_category(slug, records, lang, layer)
-            home = ROOT / ("README.md" if lang == "zh" else "README.en.md")
+            home = ROOT / HOME_README[lang]
             pages[home] = readme_with_layers(home, lang, layers, records)
         verify_case_link_policy(ROOT, generated)
         verify_orphans(ROOT, generated)

@@ -2,7 +2,7 @@
 
 # Search indexing and launch
 
-[HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Launch and Monetize](../catalog.md#launch-layer)
+[HelmAI](../../../README.md) / [Tool directory](../catalog.md) / [Launch and Monetize](../catalog.md#launch-layer)
 
 [简体中文](../../zh/tools/launch.md) · **English**
 
