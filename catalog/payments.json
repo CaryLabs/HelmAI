@@ -1,0 +1,69 @@
+{
+  "order": 4,
+  "title": {
+    "zh": "支付与税务",
+    "en": "Payments and tax"
+  },
+  "tools": [
+    {
+      "url": "https://docs.stripe.com/payments/checkout",
+      "zh": {
+        "name": "Stripe Checkout",
+        "note": "",
+        "use": "接入一次性购买、页面包或订阅的托管付款页",
+        "limits": "Checkout 本身不是名义卖家服务；测试和生产应分别配置密钥与 Webhook"
+      },
+      "en": {
+        "name": "Stripe Checkout",
+        "note": "",
+        "use": "Use hosted checkout for one-time purchases, packs, or subscriptions",
+        "limits": "Standard Checkout is not an MoR service; separate test and live webhooks"
+      }
+    },
+    {
+      "url": "https://docs.stripe.com/testing",
+      "zh": {
+        "name": "Stripe Testing / Sandboxes",
+        "note": "",
+        "use": "在不动真钱的情况下测试付款成功、失败、退款与重复事件",
+        "limits": "订单交付或发放积分，应以经验证且幂等处理的支付事件为准"
+      },
+      "en": {
+        "name": "Stripe Testing / Sandboxes",
+        "note": "",
+        "use": "Test success, failure, refunds, and repeated events without moving money",
+        "limits": "Verify payment events and make fulfillment idempotent"
+      }
+    },
+    {
+      "url": "https://docs.stripe.com/payments/managed-payments",
+      "zh": {
+        "name": "Stripe Managed Payments",
+        "note": "",
+        "use": "评估由名义卖家（Merchant of Record）处理符合条件的交易",
+        "limits": "别把它和标准 Stripe Checkout 混为一谈；先核对注册地、产品资格、费用与税务覆盖"
+      },
+      "en": {
+        "name": "Stripe Managed Payments",
+        "note": "",
+        "use": "Evaluate Stripe's MoR option for eligible transactions",
+        "limits": "Check seller location, eligible products, fees, and tax coverage"
+      }
+    },
+    {
+      "url": "https://www.paddle.com/",
+      "zh": {
+        "name": "Paddle",
+        "note": "",
+        "use": "对比另一种为软件产品提供的名义卖家方案",
+        "limits": "上线前确认审核、付款结算和现有订阅迁移条件；地区可用性不作保证"
+      },
+      "en": {
+        "name": "Paddle",
+        "note": "",
+        "use": "Compare another MoR option for software",
+        "limits": "Verify seller approval, payouts, and subscription migration requirements"
+      }
+    }
+  ]
+}

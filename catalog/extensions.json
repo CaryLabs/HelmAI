@@ -1,0 +1,43 @@
+{
+  "order": 8,
+  "title": {
+    "zh": "浏览器扩展",
+    "en": "Browser extensions"
+  },
+  "tools": [
+    {
+      "url": "https://wxt.dev/",
+      "zh": {
+        "name": "WXT",
+        "note": "· 开源",
+        "use": "用 Vite 生态做浏览器扩展，适合 Vue、React 或跨浏览器项目",
+        "limits": "不同浏览器支持的 API 有差异；先跑通目标浏览器，再扩大兼容范围"
+      },
+      "en": {
+        "name": "WXT",
+        "note": "",
+        "use": "Build extensions with Vite, including Vue or React projects",
+        "limits": "Extension APIs differ by browser; test the first target before expanding"
+      }
+    },
+    {
+      "url": "https://docs.plasmo.com/framework",
+      "zh": {
+        "name": "Plasmo",
+        "note": "· 开源",
+        "use": "做 React 扩展，快速搭出 popup、选项页或嵌入网页的界面",
+        "limits": "已有代码要先核对框架的入口和打包方式；发布前仍需审核权限和隐私披露"
+      },
+      "en": {
+        "name": "Plasmo",
+        "note": "",
+        "use": "Build React extension popups, options, and in-page UI",
+        "limits": "Verify entry points and packaging; review permissions and disclosures before release"
+      }
+    }
+  ],
+  "notes": {
+    "zh": "**怎么选：** 已用 Vue、偏好 Vite 或计划同步做多个浏览器，从 WXT 看起；团队熟悉 React 且 Plasmo 的入口约定更贴合需求，可以选 Plasmo。第一版先验证一条「打开扩展 → 完成任务 → 看到结果」的路径，不为了以后可能用上就申请全部网站权限。",
+    "en": "For the first release, verify a single task from opening the extension to seeing the result. Request only the website permissions that task needs."
+  }
+}

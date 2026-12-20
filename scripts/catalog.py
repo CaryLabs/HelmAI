@@ -1,0 +1,181 @@
+"""Validate the HelmAI catalog and generate its Chinese and English Markdown views."""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+LANGUAGES = ("zh", "en")
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+THREADKEEP = re.compile(r"(?i)(?:^|\.)threadkp\.com\Z")
+ATX_ID = re.compile(r'<a (?:id|name)="([^"]+)"></a>')
+
+
+def fail(where, message):
+    raise ValueError(f"{where}: {message}")
+
+
+def reject_duplicate_keys(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        out[key] = value
+    return out
+
+
+def exact_fields(obj, required, optional, where):
+    if not isinstance(obj, dict):
+        fail(where, "expected an object")
+    missing, extra = required - obj.keys(), obj.keys() - required - optional
+    if missing or extra:
+        fail(where, f"missing keys {sorted(missing)}; unexpected keys {sorted(extra)}")
+
+
+def one_line(value, where, allow_empty=False):
+    if not isinstance(value, str) or value != value.strip():
+        fail(where, "expected a trimmed string")
+    if not value and not allow_empty:
+        fail(where, "must not be empty")
+    if any(ord(c) < 32 for c in value) or "|" in value:
+        fail(where, "table fields must be one line without pipes")
+    return value
+
+
+def url_key(url, where):
+    if not isinstance(url, str) or re.search(r"[\s|<>()\\]", url):
+        fail(where, "expected a clean HTTPS URL")
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError as exc:
+        fail(where, f"invalid URL: {exc}")
+    if u.scheme != "https" or not u.hostname or "." not in u.hostname or u.username is not None:
+        fail(where, "expected an HTTPS URL with a public-looking hostname and no credentials")
+    host = u.hostname.rstrip(".")
+    if THREADKEEP.search(host):
+        fail(where, "Threadkeep belongs only in the English case-study document")
+    domain = host + (f":{port}" if port is not None and port != 443 else "")
+    query = urlencode(sorted(parse_qsl(u.query, keep_blank_values=True)))
+    return urlunsplit(("https", domain, u.path.rstrip("/") or "/", query, ""))
+
+
+def load_catalog(data_dir):
+    records = []
+    seen_urls, seen_orders = {}, set()
+    for path in sorted(data_dir.glob("*.json")):
+        if not SLUG.fullmatch(path.stem):
+            fail(path.name, "filename must be a kebab-case category slug")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+        except (ValueError, OSError) as exc:
+            fail(path.name, str(exc))
+        exact_fields(data, {"order", "title", "tools"}, {"notes"}, path.name)
+        order = data["order"]
+        if type(order) is not int or order < 1 or order in seen_orders:
+            fail(path.name, "category order must be a unique positive integer")
+        seen_orders.add(order)
+        exact_fields(data["title"], set(LANGUAGES), set(), f"{path.name}.title")
+        for lang, title in data["title"].items():
+            one_line(title, f"{path.name}.title.{lang}")
+        notes = data.get("notes")
+        if "notes" in data:
+            exact_fields(notes, set(LANGUAGES), set(), f"{path.name}.notes")
+            if not all(isinstance(v, str) and v.strip() for v in notes.values()):
+                fail(path.name, "category notes must be non-empty in both languages")
+        tools = data["tools"]
+        if not isinstance(tools, list) or not tools:
+            fail(path.name, "tools must be a non-empty array")
+        for i, tool in enumerate(tools, 1):
+            where = f"{path.name}.tools[{i}]"
+            exact_fields(tool, {"url", *LANGUAGES}, set(), where)
+            key = url_key(tool["url"], where)
+            if key in seen_urls:
+                fail(where, f"duplicate tool URL (also in {seen_urls[key]})")
+            seen_urls[key] = where
+            for lang in LANGUAGES:
+                copy = tool[lang]
+                exact_fields(copy, {"name", "use", "limits"}, {"note"}, f"{where}.{lang}")
+                for field, value in copy.items():
+                    one_line(value, f"{where}.{lang}.{field}", allow_empty=(field == "note"))
+                if re.search(r"[\[\]\\]", copy["name"]):
+                    fail(f"{where}.{lang}.name", "link names cannot contain square brackets or backslashes")
+        records.append((path.stem, data))
+    if not records:
+        fail(data_dir, "no category files found")
+    return sorted(records, key=lambda x: x[1]["order"])
+
+
+def render(records, lang):
+    en = lang == "en"
+    switch = "[简体中文](../zh/catalog.md) · **English**" if en else "**简体中文** · [English](../en/catalog.md)"
+    home = "../../README.en.md" if en else "../../README.md"
+    name = "# Tool Directory" if en else "# 工具目录"
+    count = sum(len(c["tools"]) for _, c in records)
+    number = f"{count} tools in {len(records)} categories." if en else f"共 {len(records)} 个分类，{count} 个工具。"
+    cols = "| Tool | Use it for | Watch for |" if en else "| 工具 | 适合做什么 | 使用边界 |"
+    generated = "Generated from catalog/*.json; do not edit this page directly."
+    out = [f"<!-- {generated} -->", "", name, "", f"{switch} · [HelmAI]({home})", "", number, ""]
+    out.extend(f"- [{c['title'][lang]}](#{slug})" for slug, c in records)
+    for slug, c in records:
+        out += ["", f'<a name="{slug}"></a>', f"## {c['order']:02d} · {c['title'][lang]}", "", cols, "| --- | --- | --- |"]
+        for item in c["tools"]:
+            t = item[lang]
+            note = f" {t['note']}" if t.get("note") else ""
+            out.append(f"| [{t['name']}]({item['url']}){note} | {t['use']} | {t['limits']} |")
+        if "notes" in c:
+            out += ["", c["notes"][lang]]
+    return "\n".join(out) + "\n"
+
+
+def verify_section_links(root, generated):
+    for lang in LANGUAGES:
+        directory = root / "docs" / lang
+        readme = root / ("README.md" if lang == "zh" else "README.en.md")
+        text = readme.read_text(encoding="utf-8")
+        # The two homepages link to custom anchors. Verify them without needing GitHub or a network request.
+        paths = {f"docs/{lang}/catalog.md": generated[lang],
+                 f"docs/{lang}/playbooks.md": (directory / "playbooks.md").read_text(encoding="utf-8")}
+        for dest, anchor in re.findall(r"\]\((docs/[^)#]+\.md)#([^)]*)\)", text):
+            if dest not in paths or anchor not in ATX_ID.findall(paths[dest]):
+                fail(readme.name, f"unknown local section {dest}#{anchor}")
+
+
+def verify_case_link_policy(root, generated):
+    if any(re.search(r"(?i)threadkp\.com", content) for content in generated.values()):
+        fail("editorial policy", "Threadkeep cannot appear in a generated tool listing")
+    allowed = root / "docs/en/case-studies.md"
+    md_files = [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
+    if any(re.search(r"(?i)threadkp\.com", p.read_text(encoding="utf-8")) for p in md_files if p != allowed):
+        fail("editorial policy", "Threadkeep's outbound link must be in the English case-study document only")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check generated files without editing them")
+    args = parser.parse_args()
+    try:
+        records = load_catalog(ROOT / "catalog")
+        outputs = {lang: render(records, lang) for lang in LANGUAGES}
+        verify_section_links(ROOT, outputs)
+        verify_case_link_policy(ROOT, outputs)
+        for lang, body in outputs.items():
+            path = ROOT / "docs" / lang / "catalog.md"
+            if args.check:
+                if not path.is_file() or path.read_text(encoding="utf-8") != body:
+                    fail(path.relative_to(ROOT), "out of date; run python3 scripts/catalog.py")
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body, encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    print(f"{'Checked' if args.check else 'Generated'} both catalogs: {sum(len(c['tools']) for _, c in records)} tools, {len(records)} categories.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

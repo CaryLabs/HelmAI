@@ -1,0 +1,99 @@
+{
+  "order": 3,
+  "title": {
+    "zh": "域名与部署",
+    "en": "Domains and deployment"
+  },
+  "tools": [
+    {
+      "url": "https://developers.cloudflare.com/registrar/",
+      "zh": {
+        "name": "Cloudflare Registrar",
+        "note": "",
+        "use": "注册、转入和续费域名",
+        "limits": "把 DNS 放在 Cloudflare 不等于已转入注册；先核对原注册商、到期日和转移锁"
+      },
+      "en": {
+        "name": "Cloudflare Registrar",
+        "note": "",
+        "use": "Register, transfer, or renew a domain",
+        "limits": "Cloudflare DNS does not imply Cloudflare registration"
+      }
+    },
+    {
+      "url": "https://developers.cloudflare.com/pages/",
+      "zh": {
+        "name": "Cloudflare Pages",
+        "note": "",
+        "use": "部署静态首页、工具页或 Markdown 目录站",
+        "limits": "部署后确认生产环境对应最新提交，不要只看 GitHub 分支"
+      },
+      "en": {
+        "name": "Cloudflare Pages",
+        "note": "",
+        "use": "Deploy static tools, landing pages, or a Markdown directory",
+        "limits": "Verify the production deployment's commit"
+      }
+    },
+    {
+      "url": "https://vercel.com/docs/deployments",
+      "zh": {
+        "name": "Vercel",
+        "note": "",
+        "use": "为 Next.js 等前端项目生成预览和生产部署",
+        "limits": "商业项目先核对套餐条款；预览环境别混用生产密钥"
+      },
+      "en": {
+        "name": "Vercel",
+        "note": "",
+        "use": "Deploy frontend projects with separate preview and production builds",
+        "limits": "Check commercial terms and keep production secrets out of previews"
+      }
+    },
+    {
+      "url": "https://github.com/louislam/uptime-kuma",
+      "zh": {
+        "name": "Uptime Kuma",
+        "note": "· 开源",
+        "use": "从自己的实例检查首页、API 和健康检查地址",
+        "limits": "监控端应与被监控服务分开，否则两者同时故障时可能没有告警"
+      },
+      "en": {
+        "name": "Uptime Kuma",
+        "note": "",
+        "use": "Monitor pages, API endpoints, and health checks",
+        "limits": "Run your monitor somewhere independent of the service it checks"
+      }
+    },
+    {
+      "url": "https://pages.github.com/",
+      "zh": {
+        "name": "GitHub Pages",
+        "note": "",
+        "use": "发布文档、开源清单或纯静态目录",
+        "limits": "不运行服务端 API；变成商业 SaaS 或以交易为主的站点前，核对官方使用限制"
+      },
+      "en": {
+        "name": "GitHub Pages",
+        "note": "",
+        "use": "Publish documentation or a static open directory",
+        "limits": "No server API; check its terms before hosting a commercial SaaS or transaction-oriented site"
+      }
+    },
+    {
+      "url": "https://docs.railway.com/",
+      "zh": {
+        "name": "Railway",
+        "note": "",
+        "use": "给 API、任务执行器或需要持续运行的容器安排单独服务",
+        "limits": "不假设长期免费；确认资源用量、数据卷、数据库备份和运行环境"
+      },
+      "en": {
+        "name": "Railway",
+        "note": "",
+        "use": "Run an API, background worker, or persistent service",
+        "limits": "Check resource use, billing, volumes, and backups"
+      }
+    }
+  ]
+}
