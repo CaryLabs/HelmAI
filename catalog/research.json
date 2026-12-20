@@ -18,7 +18,8 @@
         "note": "",
         "use": "Compare U.S. English trends across 7- and 30-day windows",
         "limits": "The 0–100 scale is relative, not a query count"
-      }
+      },
+      "icon": "google-trends.png"
     },
     {
       "url": "https://ads.google.com/home/tools/keyword-planner/",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Estimate search demand by market and find related terms",
         "limits": "Requires Google Ads access; ranges do not predict your traffic"
-      }
+      },
+      "icon": "google-ads.svg"
     },
     {
       "url": "https://www.reddit.com/search/",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Find the language people use, complaints, and workarounds",
         "limits": "Posts are qualitative signals; follow community rules"
-      }
+      },
+      "icon": "reddit.png"
     },
     {
       "url": "https://www.producthunt.com/",
@@ -63,7 +66,8 @@
         "note": "",
         "use": "Compare positioning, demos, and launch feedback",
         "limits": "Votes are not evidence of search demand, revenue, or retention"
-      }
+      },
+      "icon": "product-hunt.png"
     }
   ]
 }

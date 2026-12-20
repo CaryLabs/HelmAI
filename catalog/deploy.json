@@ -18,7 +18,8 @@
         "note": "",
         "use": "Register, transfer, or renew a domain",
         "limits": "Cloudflare DNS does not imply Cloudflare registration"
-      }
+      },
+      "icon": "cloudflare.png"
     },
     {
       "url": "https://developers.cloudflare.com/pages/",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Deploy static tools, landing pages, or a Markdown directory",
         "limits": "Verify the production deployment's commit"
-      }
+      },
+      "icon": "cloudflare.png"
     },
     {
       "url": "https://vercel.com/docs/deployments",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Deploy frontend projects with separate preview and production builds",
         "limits": "Check commercial terms and keep production secrets out of previews"
-      }
+      },
+      "icon": "vercel.png"
     },
     {
       "url": "https://github.com/louislam/uptime-kuma",
@@ -63,7 +66,8 @@
         "note": "",
         "use": "Monitor pages, API endpoints, and health checks",
         "limits": "Run your monitor somewhere independent of the service it checks"
-      }
+      },
+      "icon": "uptime-kuma.png"
     },
     {
       "url": "https://pages.github.com/",
@@ -78,7 +82,8 @@
         "note": "",
         "use": "Publish documentation or a static open directory",
         "limits": "No server API; check its terms before hosting a commercial SaaS or transaction-oriented site"
-      }
+      },
+      "icon": "github-pages.png"
     },
     {
       "url": "https://docs.railway.com/",
@@ -93,7 +98,8 @@
         "note": "",
         "use": "Run an API, background worker, or persistent service",
         "limits": "Check resource use, billing, volumes, and backups"
-      }
+      },
+      "icon": "railway.png"
     }
   ]
 }

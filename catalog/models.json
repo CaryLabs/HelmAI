@@ -18,7 +18,8 @@
         "note": "· Model API",
         "use": "Select models for text, vision, image generation, or audio",
         "limits": "Check the model’s capabilities, pricing, and rate limits; a ChatGPT subscription does not include API credits"
-      }
+      },
+      "icon": "openai.png"
     },
     {
       "url": "https://platform.claude.com/docs/en/models/overview",
@@ -33,7 +34,8 @@
         "note": "· Model API",
         "use": "Compare Claude models for documents, text, and coding tasks",
         "limits": "Check supported inputs, context, and pricing; web subscriptions and API usage are separate"
-      }
+      },
+      "icon": "claude.png"
     },
     {
       "url": "https://ai.google.dev/gemini-api/docs/models",
@@ -48,7 +50,8 @@
         "note": "· Model API",
         "use": "Pick a model for text, image, or video inputs",
         "limits": "Check supported inputs, availability, quotas, and pricing for that model"
-      }
+      },
+      "icon": "gemini.png"
     },
     {
       "url": "https://huggingface.co/models",
@@ -63,7 +66,8 @@
         "note": "· Model hub",
         "use": "Compare model cards for OCR, audio, or image generation",
         "limits": "Read each license, model requirements, and data terms"
-      }
+      },
+      "icon": "hugging-face.png"
     },
     {
       "url": "https://openrouter.ai/docs",
@@ -78,7 +82,8 @@
         "note": "· Model gateway",
         "use": "Try models from different providers through one API",
         "limits": "Models, routing, and provider retention terms differ"
-      }
+      },
+      "icon": "openrouter.png"
     }
   ]
 }

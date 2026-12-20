@@ -18,7 +18,8 @@
         "note": "",
         "use": "Compare prompts and models against fixed functional tests",
         "limits": "Automated checks do not replace manual review; model calls can cost money"
-      }
+      },
+      "icon": "promptfoo.png"
     },
     {
       "url": "https://langfuse.com/docs",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Trace model latency, output quality, and cost",
         "limits": "Filter sensitive data before sending observability events"
-      }
+      },
+      "icon": "langfuse.png"
     },
     {
       "url": "https://resend.com/docs",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Send receipts, sign-in messages, or task completion notices",
         "limits": "Verify actual arrival in a test inbox, not just domain verification"
-      }
+      },
+      "icon": "resend.png"
     }
   ]
 }

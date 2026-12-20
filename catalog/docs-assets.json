@@ -18,7 +18,8 @@
         "note": "",
         "use": "Turn Markdown into a static directory with navigation and search",
         "limits": "Check anchors, HTML, and components after building"
-      }
+      },
+      "icon": "vitepress.png"
     },
     {
       "url": "https://starlight.astro.build/",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Build multilingual documentation with separate navigation",
         "limits": "Use it when the content needs multiple languages or sections, not simply because it can"
-      }
+      },
+      "icon": "starlight.png"
     },
     {
       "url": "https://obsproject.com/",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Record a product demo with synthetic example files",
         "limits": "Turn off notifications and avoid recording customer files or credentials"
-      }
+      },
+      "icon": "obs.png"
     }
   ],
   "notes": {

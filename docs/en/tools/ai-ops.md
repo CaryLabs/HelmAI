@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/categories/ai-ops.svg" width="28" height="28" alt=""> AI operations
+# AI operations
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
 
@@ -8,9 +8,9 @@
 
 | Tool | Use it for | Watch for |
 | --- | --- | --- |
-| [Promptfoo](https://www.promptfoo.dev/docs/intro/) | Compare prompts and models against fixed functional tests | Automated checks do not replace manual review; model calls can cost money |
-| [Langfuse](https://langfuse.com/docs) | Trace model latency, output quality, and cost | Filter sensitive data before sending observability events |
-| [Resend](https://resend.com/docs) | Send receipts, sign-in messages, or task completion notices | Verify actual arrival in a test inbox, not just domain verification |
+| <img src="../../../assets/products/promptfoo.png" width="20" height="20" alt=""> [Promptfoo](https://www.promptfoo.dev/docs/intro/) | Compare prompts and models against fixed functional tests | Automated checks do not replace manual review; model calls can cost money |
+| <img src="../../../assets/products/langfuse.png" width="20" height="20" alt=""> [Langfuse](https://langfuse.com/docs) | Trace model latency, output quality, and cost | Filter sensitive data before sending observability events |
+| <img src="../../../assets/products/resend.png" width="20" height="20" alt=""> [Resend](https://resend.com/docs) | Send receipts, sign-in messages, or task completion notices | Verify actual arrival in a test inbox, not just domain verification |
 
 ## In this layer
 

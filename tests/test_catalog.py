@@ -6,7 +6,6 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree
 from unittest.mock import patch
 
 from scripts import catalog
@@ -142,9 +141,6 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(stale.read_text(),"stale")
 
     def write_layers(self, root, categories):
-        icon_dir = root / "assets/icons"
-        icon_dir.mkdir(parents=True, exist_ok=True)
-        (icon_dir / "foundation.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
         (root / "catalog/_layers.json").write_text(json.dumps([{
             "id":"foundation", "title":{"zh":"基础","en":"Foundation"},
             "description":{"zh":"说明","en":"Description"}, "categories":categories,
@@ -167,7 +163,7 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unassigned categories"):
             catalog.load_layers(root, records)
 
-    def test_repository_model_layer_is_first_with_valid_local_icons(self):
+    def test_repository_model_layer_is_first(self):
         root = catalog.ROOT
         records = catalog.load_catalog(root / "catalog")
         layers = catalog.load_layers(root, records)
@@ -175,28 +171,38 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(layers[0]["categories"], ["models"])
         model_names = {item["en"]["name"] for item in dict(records)["models"]["tools"]}
         self.assertTrue({"OpenAI API", "Claude API", "Gemini API"} <= model_names)
-        for layer in layers:
-            image = ElementTree.parse(root / "assets/icons" / f'{layer["id"]}.svg').getroot()
-            self.assertEqual(image.tag, "{http://www.w3.org/2000/svg}svg")
-            self.assertEqual(image.get("viewBox"), "0 0 28 28")
 
-    def test_category_icons_resolve_and_can_fall_back(self):
-        layer = {"id": "foundation"}
-        self.assertIn('assets/icons/foundation.svg', catalog.category_icon(
-            "hypothetical-category", layer, "", root=self.directory
-        ))
+    def test_icon_is_validated_for_both_languages_and_optional(self):
+        root = self.directory
+        data_dir = root / "catalog"
+        data_dir.mkdir()
+        path = data_dir / "example.json"
+        tool = self.payload["tools"][0]
+        self.assertNotIn("<img", catalog.tool_link(tool, "en", ""))
+        for icon, message in (("../oops", "kebab-case"), ("test.png", "missing or invalid")):
+            tool["icon"] = icon
+            path.write_text(json.dumps(self.payload))
+            with self.assertRaisesRegex(ValueError, message):
+                catalog.load_catalog(data_dir)
+        asset = root / "assets/products/test.png"
+        asset.parent.mkdir(parents=True)
+        asset.write_bytes(b"not a PNG")
+        with self.assertRaisesRegex(ValueError, "missing or invalid"):
+            catalog.load_catalog(data_dir)
+        asset.write_bytes(b"\x89PNG\r\n\x1a\n")
+        rows = catalog.load_catalog(data_dir)
+        for lang in catalog.LANGUAGES:
+            link = catalog.tool_link(rows[0][1]["tools"][0], lang, "../../../")
+            self.assertIn('src="../../../assets/products/test.png" width="20" height="20" alt=""', link)
+            self.assertIn(f"[{tool[lang]['name']}]({tool['url']})", link)
+
+    def test_homepage_has_no_brand_banner_or_category_icons(self):
         root = catalog.ROOT
-        records = catalog.load_catalog(root / "catalog")
-        for layer in catalog.load_layers(root, records):
-            for slug in layer["categories"]:
-                asset = root / "assets/icons/categories" / f"{slug}.svg"
-                svg = ElementTree.parse(asset).getroot()
-                self.assertEqual(svg.get("viewBox"), "0 0 28 28")
-                rel = f"assets/icons/categories/{slug}.svg"
-                self.assertIn(rel, catalog.category_icon(slug, layer, "", root=root))
-                for lang in catalog.LANGUAGES:
-                    body = (root / "docs" / lang / "tools" / f"{slug}.md").read_text()
-                    self.assertIn("../../../" + rel, body)
+        for home in ("README.md", "README.en.md"):
+            copy = (root / home).read_text()
+            self.assertNotIn("assets/banners/", copy)
+            self.assertNotIn("assets/icons/", copy)
+            self.assertIn("assets/products/", copy)
 
     def test_repository_check(self):
         run = subprocess.run(["python3", str(catalog.ROOT/"scripts/catalog.py"),"--check"],capture_output=True,text=True)

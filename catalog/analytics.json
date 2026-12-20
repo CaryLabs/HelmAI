@@ -18,7 +18,8 @@
         "note": "",
         "use": "Check sources, landing pages, and product events",
         "limits": "Analytics events are not your revenue ledger"
-      }
+      },
+      "icon": "google-analytics.svg"
     },
     {
       "url": "https://github.com/plausible/community-edition",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Self-host lightweight site analytics with a few goals",
         "limits": "Self-hosting has operational costs; hosted and community versions differ"
-      }
+      },
+      "icon": "plausible.png"
     },
     {
       "url": "https://posthog.com/docs",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Inspect the funnel from upload to preview and export",
         "limits": "Mask sensitive information before enabling recordings"
-      }
+      },
+      "icon": "posthog.png"
     },
     {
       "url": "https://canny.io/",
@@ -63,7 +66,8 @@
         "note": "",
         "use": "Group recurring requests and feedback",
         "limits": "Votes reflect people who chose to respond; check behavior too"
-      }
+      },
+      "icon": "canny.png"
     },
     {
       "url": "https://umami.is/docs",
@@ -78,7 +82,8 @@
         "note": "",
         "use": "Run lightweight traffic and custom-event tracking",
         "limits": "Self-hosted deployments need maintenance and backups"
-      }
+      },
+      "icon": "umami.png"
     }
   ]
 }

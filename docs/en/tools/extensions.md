@@ -1,6 +1,6 @@
 <!-- Generated from catalog/*.json; do not edit this page directly. -->
 
-# <img src="../../../assets/icons/categories/extensions.svg" width="28" height="28" alt=""> Browser extensions
+# Browser extensions
 
 [HelmAI](../../../README.en.md) / [Tool directory](../catalog.md) / [Build and Deliver](../catalog.md#delivery)
 
@@ -8,8 +8,8 @@
 
 | Tool | Use it for | Watch for |
 | --- | --- | --- |
-| [WXT](https://wxt.dev/) | Build extensions with Vite, including Vue or React projects | Extension APIs differ by browser; test the first target before expanding |
-| [Plasmo](https://docs.plasmo.com/framework) | Build React extension popups, options, and in-page UI | Verify entry points and packaging; review permissions and disclosures before release |
+| <img src="../../../assets/products/wxt.png" width="20" height="20" alt=""> [WXT](https://wxt.dev/) | Build extensions with Vite, including Vue or React projects | Extension APIs differ by browser; test the first target before expanding |
+| <img src="../../../assets/products/plasmo.png" width="20" height="20" alt=""> [Plasmo](https://docs.plasmo.com/framework) | Build React extension popups, options, and in-page UI | Verify entry points and packaging; review permissions and disclosures before release |
 
 For the first release, verify a single task from opening the extension to seeing the result. Request only the website permissions that task needs.
 

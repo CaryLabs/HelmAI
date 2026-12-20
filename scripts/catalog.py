@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +65,29 @@ def url_key(url, where):
     return urlunsplit(("https", domain, u.path.rstrip("/") or "/", query, ""))
 
 
+def valid_product_icon(asset):
+    data = asset.read_bytes()
+    if asset.suffix == ".png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if b"<!" in data:
+        return False
+    try:
+        svg = ElementTree.fromstring(data)
+    except ElementTree.ParseError:
+        return False
+    ns = "{http://www.w3.org/2000/svg}"
+    allowed = {
+        ns + "svg": {"fill", "role", "viewBox"},
+        ns + "title": set(),
+        ns + "path": {"d", "fill"},
+    }
+    return (svg.tag == ns + "svg"
+            and all(el.tag in allowed and el.attrib.keys() <= allowed[el.tag]
+                    and re.fullmatch(r"#[0-9a-fA-F]{3,8}|none",
+                                     el.get("fill", "none"))
+                    for el in svg.iter()))
+
+
 def load_catalog(data_dir):
     records = []
     seen_urls, seen_orders = {}, set()
@@ -94,7 +118,14 @@ def load_catalog(data_dir):
             fail(path.name, "tools must be a non-empty array")
         for i, tool in enumerate(tools, 1):
             where = f"{path.name}.tools[{i}]"
-            exact_fields(tool, {"url", *LANGUAGES}, set(), where)
+            exact_fields(tool, {"url", *LANGUAGES}, {"icon"}, where)
+            if "icon" in tool:
+                slug = tool["icon"]
+                if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*\.(png|svg)", slug):
+                    fail(where, "icon must be a kebab-case PNG or SVG filename")
+                asset = data_dir.parent / "assets" / "products" / slug
+                if not asset.is_file() or not valid_product_icon(asset):
+                    fail(where, f"missing or invalid product icon: {asset.name}")
             key = url_key(tool["url"], where)
             if key in seen_urls:
                 fail(where, f"duplicate tool URL (also in {seen_urls[key]})")
@@ -128,8 +159,6 @@ def load_layers(root, records):
         if not isinstance(slug, str) or not SLUG.fullmatch(slug) or slug in layer_ids or slug in known:
             fail(where, "layer id must be a unique slug distinct from category slugs")
         layer_ids.add(slug)
-        if not (root / "assets" / "icons" / f"{slug}.svg").is_file():
-            fail(where, f"missing icon: {slug}.svg")
         for key in ("title", "description"):
             exact_fields(item[key], set(LANGUAGES), set(), f"{where}.{key}")
             for locale, value in item[key].items():
@@ -146,15 +175,12 @@ def load_layers(root, records):
     return items
 
 
-def icon(layer, prefix):
-    return f'<img src="{prefix}assets/icons/{layer["id"]}.svg" width="24" height="24" alt="">'
-
-
-def category_icon(slug, layer, prefix, *, root=ROOT, size=20):
-    asset = f"assets/icons/categories/{slug}.svg"
-    if not (root / asset).is_file():
-        asset = f"assets/icons/{layer['id']}.svg"
-    return f'<img src="{prefix}{asset}" width="{size}" height="{size}" alt="">'
+def tool_link(item, lang, prefix):
+    label = f"[{item[lang]['name']}]({item['url']})"
+    if "icon" not in item:
+        return label
+    asset = f"{prefix}assets/products/{item['icon']}"
+    return f'<img src="{asset}" width="20" height="20" alt=""> {label}'
 
 
 def languages(lang, other_path):
@@ -163,7 +189,7 @@ def languages(lang, other_path):
     return f"**简体中文** · [English]({other_path})"
 
 
-def render_index(records, lang, layers, *, root=ROOT):
+def render_index(records, lang, layers):
     en = lang == "en"
     other = "zh" if en else "en"
     switch = languages(lang, f"../{other}/catalog.md")
@@ -176,18 +202,18 @@ def render_index(records, lang, layers, *, root=ROOT):
     out.extend(f'- [{layer["title"][lang]}](#{layer["id"]})' for layer in layers)
     for layer in layers:
         out.extend(["", f'<a name="{layer["id"]}"></a>',
-                    f'## {icon(layer, "../../")} {layer["title"][lang]}',
+                    f'## {layer["title"][lang]}',
                     "", layer["description"][lang], ""])
         for slug in layer["categories"]:
             c = lookup[slug]
             n = len(c["tools"])
             suffix = f'{n} tool' + ('' if n == 1 else 's') if en else f'{n} 个工具'
             # Keep legacy catalog.md#category URLs useful after splitting out the tables.
-            out.append(f'- <a name="{slug}"></a>{category_icon(slug, layer, "../../", root=root)} [{c["title"][lang]}](tools/{slug}.md) · {suffix}')
+            out.append(f'- <a name="{slug}"></a> [{c["title"][lang]}](tools/{slug}.md) · {suffix}')
     return "\n".join(out) + "\n"
 
 
-def render_category(slug, records, lang, layer, *, root=ROOT):
+def render_category(slug, records, lang, layer):
     lookup = dict(records)
     cat = lookup[slug]
     en = lang == "en"
@@ -196,13 +222,13 @@ def render_category(slug, records, lang, layer, *, root=ROOT):
     switch = languages(lang, f"../../{other}/tools/{slug}.md")
     directory = "Tool directory" if en else "工具目录"
     cols = "| Tool | Use it for | Watch for |" if en else "| 工具 | 适合做什么 | 使用边界 |"
-    out = [GENERATED, "", f'# {category_icon(slug, layer, "../../../", root=root, size=28)} {cat["title"][lang]}', "",
+    out = [GENERATED, "", f'# {cat["title"][lang]}', "",
            f'[HelmAI]({home}) / [{directory}](../catalog.md) / [{layer["title"][lang]}](../catalog.md#{layer["id"]})', "",
            switch, "", cols, "| --- | --- | --- |"]
     for item in cat["tools"]:
         t = item[lang]
         note = f" {t['note']}" if t.get("note") else ""
-        out.append(f"| [{t['name']}]({item['url']}){note} | {t['use']} | {t['limits']} |")
+        out.append(f"| {tool_link(item, lang, '../../../')}{note} | {t['use']} | {t['limits']} |")
     if "notes" in cat:
         out.extend(["", cat["notes"][lang]])
     siblings = [s for s in layer["categories"] if s != slug]
@@ -212,16 +238,23 @@ def render_category(slug, records, lang, layer, *, root=ROOT):
     return "\n".join(out) + "\n"
 
 
-def readme_with_layers(path, lang, layers):
+def readme_with_layers(path, lang, layers, records):
     start, end = "<!-- layers:start -->", "<!-- layers:end -->"
     text = path.read_text(encoding="utf-8")
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
         fail(path.name, "expected one ordered layer navigation marker pair")
     heading = "## Tool layers" if lang == "en" else "## 按层浏览"
     header = "| Layer | What you will find |" if lang == "en" else "| 层级 | 这一层解决什么 |"
-    rows = [start, "", heading, "", header, "| --- | --- |"]
+    rows = [start, ""]
+    models = dict(records).get("models")
+    if models:
+        model_heading = "## AI models and providers" if lang == "en" else "## AI 模型与模型服务"
+        rows.extend([model_heading, "",
+                     " · ".join(tool_link(tool, lang, "") for tool in models["tools"]),
+                     ""])
+    rows.extend([heading, "", header, "| --- | --- |"])
     for layer in layers:
-        rows.append(f'| {icon(layer, "")} [{layer["title"][lang]}](docs/{lang}/catalog.md#{layer["id"]}) | {layer["description"][lang]} |')
+        rows.append(f'| [{layer["title"][lang]}](docs/{lang}/catalog.md#{layer["id"]}) | {layer["description"][lang]} |')
     rows += ["", end]
     return text[:text.index(start)] + "\n".join(rows) + text[text.index(end) + len(end):]
 
@@ -274,12 +307,12 @@ def main():
         pages = {}
         for lang in LANGUAGES:
             loc = ROOT / "docs" / lang
-            generated[loc / "catalog.md"] = render_index(records, lang, layers, root=ROOT)
+            generated[loc / "catalog.md"] = render_index(records, lang, layers)
             for layer in layers:
                 for slug in layer["categories"]:
-                    generated[loc / "tools" / f"{slug}.md"] = render_category(slug, records, lang, layer, root=ROOT)
+                    generated[loc / "tools" / f"{slug}.md"] = render_category(slug, records, lang, layer)
             home = ROOT / ("README.md" if lang == "zh" else "README.en.md")
-            pages[home] = readme_with_layers(home, lang, layers)
+            pages[home] = readme_with_layers(home, lang, layers, records)
         verify_case_link_policy(ROOT, generated)
         verify_orphans(ROOT, generated)
         pages.update(generated)

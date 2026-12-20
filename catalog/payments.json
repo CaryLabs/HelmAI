@@ -18,7 +18,8 @@
         "note": "",
         "use": "Use hosted checkout for one-time purchases, packs, or subscriptions",
         "limits": "Standard Checkout is not an MoR service; separate test and live webhooks"
-      }
+      },
+      "icon": "stripe.png"
     },
     {
       "url": "https://docs.stripe.com/testing",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Test success, failure, refunds, and repeated events without moving money",
         "limits": "Verify payment events and make fulfillment idempotent"
-      }
+      },
+      "icon": "stripe.png"
     },
     {
       "url": "https://docs.stripe.com/payments/managed-payments",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Evaluate Stripe's MoR option for eligible transactions",
         "limits": "Check seller location, eligible products, fees, and tax coverage"
-      }
+      },
+      "icon": "stripe.png"
     },
     {
       "url": "https://www.paddle.com/",
@@ -63,7 +66,8 @@
         "note": "",
         "use": "Compare another MoR option for software",
         "limits": "Verify seller approval, payouts, and subscription migration requirements"
-      }
+      },
+      "icon": "paddle.png"
     }
   ]
 }

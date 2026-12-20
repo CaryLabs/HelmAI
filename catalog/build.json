@@ -18,7 +18,8 @@
         "note": "",
         "use": "Start with accounts, a dashboard, and Stripe subscriptions",
         "limits": "It does not give you Google login, a model integration, or one-off credits by default"
-      }
+      },
+      "icon": "nextjs.png"
     },
     {
       "url": "https://github.com/amannn/next-intl",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Localize Next.js routes, messages, and regional formats",
         "limits": "It does not validate English copy or market demand"
-      }
+      },
+      "icon": "next-intl.png"
     },
     {
       "url": "https://github.com/vercel/ai",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Add streaming and structured model outputs with a common interface",
         "limits": "Model usage is billed separately; providers differ"
-      }
+      },
+      "icon": "ai-sdk.png"
     },
     {
       "url": "https://docs.opensaas.sh/",
@@ -63,7 +66,8 @@
         "note": "",
         "use": "Start a React and Node.js app with auth, email, and background jobs",
         "limits": "It uses Wasp; it is not a Next.js starter"
-      }
+      },
+      "icon": "open-saas.png"
     },
     {
       "url": "https://ui.shadcn.com/docs",
@@ -78,7 +82,8 @@
         "note": "",
         "use": "Build forms, dialogs, and tables from reusable components",
         "limits": "You maintain the added components and the product interactions"
-      }
+      },
+      "icon": "shadcn.png"
     },
     {
       "url": "https://supabase.com/docs",
@@ -93,7 +98,8 @@
         "note": "",
         "use": "Combine managed PostgreSQL, authentication, and file storage",
         "limits": "Test account and storage isolation; skip it when no account is needed"
-      }
+      },
+      "icon": "supabase.png"
     },
     {
       "url": "https://clerk.com/docs",
@@ -108,7 +114,8 @@
         "note": "",
         "use": "Add signup, login, and account management to an existing app",
         "limits": "It does not replace your app's authorization rules"
-      }
+      },
+      "icon": "clerk.png"
     }
   ]
 }

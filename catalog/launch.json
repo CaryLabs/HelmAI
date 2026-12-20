@@ -18,7 +18,8 @@
         "note": "",
         "use": "Submit sitemaps and inspect public pages and search performance",
         "limits": "Requesting indexing does not guarantee it"
-      }
+      },
+      "icon": "google-search-console.svg"
     },
     {
       "url": "https://www.bing.com/webmasters/",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Verify a site, inspect crawling, and review Bing performance",
         "limits": "Site verification and sitemap submission are separate steps"
-      }
+      },
+      "icon": "bing.png"
     },
     {
       "url": "https://www.indexnow.org/",
@@ -48,7 +50,8 @@
         "note": "",
         "use": "Notify participating engines about added, changed, or deleted URLs",
         "limits": "A notification is not indexing and does not replace Search Console"
-      }
+      },
+      "icon": "indexnow.png"
     },
     {
       "url": "https://help.producthunt.com/en/",
@@ -63,7 +66,8 @@
         "note": "",
         "use": "Prepare a short description, screenshots, and an initial feedback channel",
         "limits": "Follow the platform's rules; measure meaningful referrals, not only votes"
-      }
+      },
+      "icon": "product-hunt.png"
     },
     {
       "url": "https://github.com/mmmmingos/where-to-submit-your-startup",

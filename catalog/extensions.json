@@ -18,7 +18,8 @@
         "note": "",
         "use": "Build extensions with Vite, including Vue or React projects",
         "limits": "Extension APIs differ by browser; test the first target before expanding"
-      }
+      },
+      "icon": "wxt.png"
     },
     {
       "url": "https://docs.plasmo.com/framework",
@@ -33,7 +34,8 @@
         "note": "",
         "use": "Build React extension popups, options, and in-page UI",
         "limits": "Verify entry points and packaging; review permissions and disclosures before release"
-      }
+      },
+      "icon": "plasmo.png"
     }
   ],
   "notes": {
