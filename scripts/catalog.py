@@ -291,17 +291,9 @@ def verify_orphans(root, generated):
 def verify_case_link_policy(root, generated):
     if any(re.search(r"(?i)threadkp\.com", content) for content in generated.values()):
         fail("editorial policy", "Threadkeep cannot appear in a generated tool listing")
-    allowed = root / "docs/en/playbooks.md"
     md_files = [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
-    for path in md_files:
-        body = path.read_text(encoding="utf-8")
-        if path == allowed:
-            before, marker, tail = body.partition('\n<a name="threadkeep-keyword-example"></a>\n')
-            _, end, after = tail.partition('\n### B. Compare models by usable results')
-            if marker and end:
-                body = before + after
-        if re.search(r"(?i)threadkp\.com", body):
-            fail("editorial policy", "Threadkeep's outbound link must be in the English keyword-validation example only")
+    if any(re.search(r"(?i)threadkp\.com", path.read_text(encoding="utf-8")) for path in md_files):
+        fail("editorial policy", "Leave the Threadkeep case unlinked")
 
 
 def main():
