@@ -20,6 +20,7 @@
 <a name="playbooks"></a>
 ## Four playbooks
 
+<a name="keyword-validation"></a>
 ### A. Validate one U.S. English query with one page
 
 Example: **convert handwritten notes to Word**. This illustrates the process; it is not a claim about demand or growth.
@@ -30,6 +31,13 @@ Example: **convert handwritten notes to Word**. This illustrates the process; it
 4. Show it to five people who recently did the task. Observe who starts, finishes, and downloads. Five users can reveal friction; they cannot establish market size.
 
 **Record:** query, region, period, source, two competitors, observed gap, and test result. Mark missing data as unknown. If people start but do not finish, investigate the workflow before writing off demand.
+
+<a name="threadkeep-keyword-example"></a>
+#### Try the example: Scan three pages, export two
+
+For **convert handwritten notes to Word**, open [Threadkeep](https://threadkp.com/) and try the job behind the search: scan three notebook pages, select pages 1 and 3, and export just those two pages to Word. If a word is flagged, compare it with the scan before exporting. You can save the text as a Word file or plain text.
+
+To test it yourself, write a different sentence on each page of a sample PDF. Export to Word, then check that the first sentence comes before the last and the middle one is missing. If you’re comparing OCR tools, count what each one gets wrong and time how long it takes to fix the text. When you have the billing data, note the cost per page too.
 
 ### B. Compare models by usable results
 
@@ -64,8 +72,4 @@ Start with four events: `tool_started`, `result_succeeded`, `export_completed`, 
 <a name="project-case-studies"></a>
 ## Project Case Studies
 
-### Threadkeep: Scan three pages, export two
-
-Say you scan three notebook pages but only need the first and last in Word. In [Threadkeep](https://threadkp.com/), select pages 1 and 3. If a word is flagged, compare it with the scan before exporting. You can save the text as a Word file or plain text.
-
-To test it yourself, write a different sentence on each page of a sample PDF. Export to Word, then check that the first sentence comes before the last and the middle one is missing. If you’re comparing OCR tools, count what each one gets wrong and time how long it takes to fix the text. When you have the billing data, note the cost per page too.
+- [Threadkeep: Scan three pages, export two](#threadkeep-keyword-example)

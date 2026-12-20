@@ -296,9 +296,12 @@ def verify_case_link_policy(root, generated):
     for path in md_files:
         body = path.read_text(encoding="utf-8")
         if path == allowed:
-            body = body.split('\n<a name="project-case-studies"></a>\n', 1)[0]
+            before, marker, tail = body.partition('\n<a name="threadkeep-keyword-example"></a>\n')
+            _, end, after = tail.partition('\n### B. Compare models by usable results')
+            if marker and end:
+                body = before + after
         if re.search(r"(?i)threadkp\.com", body):
-            fail("editorial policy", "Threadkeep's outbound link must be in the English case-study section only")
+            fail("editorial policy", "Threadkeep's outbound link must be in the English keyword-validation example only")
 
 
 def main():
